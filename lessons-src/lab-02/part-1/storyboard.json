@@ -1,0 +1,524 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 02 · Part 1 — The site and row grid"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "The site and row grid"
+ },
+ "lede": {
+  "en": "Lab 01 left float coordinates behind; here they get a home: sites, rows, row bottoms. Drag a cell and watch the wirelength."
+ },
+ "placement": {
+  "run": "float",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 3.7,
+     "y": 1.2
+    },
+    "B": {
+     "x": 4.1,
+     "y": 1.4
+    },
+    "C": {
+     "x": 5.2,
+     "y": 2.3
+    },
+    "D": {
+     "x": 8.4,
+     "y": 3.8
+    },
+    "E": {
+     "x": 0.3,
+     "y": 4.6
+    },
+    "F": {
+     "x": 10.2,
+     "y": 0.4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "float": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 3.7,
+      "y": 1.2
+     },
+     "B": {
+      "x": 4.1,
+      "y": 1.4
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   }
+  },
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 36
+   }
+  ]
+ },
+ "anchors": {
+  "grid1": {
+   "slide": 1,
+   "en": "grid"
+  },
+  "twelve2": {
+   "slide": 2,
+   "en": "twelve"
+  },
+  "pitch2": {
+   "slide": 2,
+   "en": "pitch"
+  },
+  "rows3": {
+   "slide": 3,
+   "en": "rows"
+  },
+  "bottoms3": {
+   "slide": 3,
+   "en": "bottoms"
+  },
+  "tall3": {
+   "slide": 3,
+   "en": "tall"
+  },
+  "three4": {
+   "slide": 4,
+   "en": "three"
+  },
+  "part5": {
+   "slide": 5,
+   "en": "part"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@three4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "float",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "@twelve2",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@three4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "nets",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Lab 01 left **floats** — Lab 02 gives the **grid**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**Sites**: twelve wide, pitch one"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Three **rows**"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 50,
+   "y": 26,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@bottoms3",
+     "text": {
+      "en": "bottoms **y 0, y 2, y 4**"
+     }
+    },
+    {
+     "at": "@tall3",
+     "text": {
+      "en": "each row **##2##** sites tall"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Is **y three** a row bottom?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "No — **0, 2, 4**"
+   }
+  },
+  {
+   "from": "@part5",
+   "to": "end",
+   "x": 46,
+   "y": 72,
+   "type": "tag",
+   "text": {
+    "en": "part 2: **footprints**, edges, bounds"
+   }
+  },
+  {
+   "from": "@three4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@three4+0.3",
+   "text": {
+    "en": "A cell reports y = 3. Is y three a row bottom on this chip?",
+    "fr": "Une cellule annonce y = 3. Y trois est-il un fond de rangée sur cette puce ?"
+   },
+   "hint": {
+    "en": "The chip is six sites high; rows are two sites tall.",
+    "fr": "La puce fait six sites de haut ; chaque rangée fait deux sites de haut."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Yes — any height is fine",
+      "fr": "Oui — n'importe quelle hauteur convient"
+     },
+     "reply": {
+      "en": "Not quite — rows occupy fixed bands; y three sits between rows.",
+      "fr": "Pas tout à fait — les rangées occupent des bandes fixes ; y trois tombe entre deux rangées."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "No — bottoms are y 0, 2 and 4 only",
+      "fr": "Non — les fonds sont y 0, 2 et 4 uniquement"
+     },
+     "reply": {
+      "en": "**Right** — row bottoms are y 0, y 2 and y 4; anything else floats between rows.",
+      "fr": "**Exact** — les fonds de rangée sont y 0, y 2 et y 4 ; tout le reste flotte entre les rangées."
+     },
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "The grid"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Rows"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Recap"
+   }
+  }
+ ]
+}

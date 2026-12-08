@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legality metrics — Legalization for EDA</title>
+  <script>(function () {
+  var KEY = "site-theme", root = document.documentElement;
+  function sysDark() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+  var t = null; try { t = localStorage.getItem(KEY); } catch (e) {}
+  root.dataset.theme = (t === "dark" || t === "light") ? t : (sysDark() ? "dark" : "light");
+})();</script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+/* lab landing page */
+.lab-hero { padding: 2rem 0 1rem; }
+.lab-hero .crumb { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.lab-hero h1 { font-family: var(--display); font-size: 2rem; margin: 0.2rem 0 0.4rem; }
+.lab-hero .lede { color: var(--muted); max-width: 46rem; margin: 0 0 0.5rem; }
+.bridge { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.6rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 0.8rem 0; max-width: 46rem; }
+.bridge .lbl, .handoff .lbl { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: block; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin: 1.2rem 0; overflow: hidden; }
+.panel > .panel-head { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.panel > .panel-head .sub { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.panel iframe { display: block; width: 100%; border: 0; }
+.panel .lesson-frame { height: 560px; }
+.panel .lab-frame { height: 780px; }
+.handoff { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.6rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1rem 0 2.5rem; max-width: 46rem; }
+.handoff a { font-weight: 700; }
+</style>
+  <script>window.COURSE_BASE = "../../";</script>
+  <script src="../../assets/course-data.js"></script>
+  <script src="../../assets/nav.js" defer></script>
+</head>
+<body data-lab="03">
+  <header class="top" id="site-top"></header>
+  <main class="wrap">
+    <section class="lab-hero">
+      <span class="crumb">Lab 03 · module01-03 · legality-metrics</span>
+      <h1>Legality metrics</h1>
+      <p class="lede">The 5 legality rules + verdict (ROW / SITE / BOUNDS / FIXED / OVERLAP) and the legality report</p>
+      <p class="bridge"><span class="lbl">From the previous lab</span>Lab 02 gave the grid in one sentence: sites, rows, footprints, bounds. Lab 03 owns the formal test: the five rules and the verdict.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span>Animated lesson — 2 part(s)</span><span class="sub">silent draft voice — word timings estimated</span></div>
+      <iframe class="lesson-frame" src="lessons/index.html" title="Animated lesson — Lab 03"></iframe>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span>Browser lab — the five-rule legality checker</span><span class="sub">powered by assets/legalization-core.js</span></div>
+      <iframe class="lab-frame" src="lab/index.html" title="Browser lab"></iframe>
+    </section>
+
+    <p class="handoff"><span class="lbl">Handoff</span>Detecting illegality is step one — next, what happens if we just snap every floating cell to its nearest site? <a href="../lab-04/">Open Lab 04 →</a></p>
+  </main>
+  <footer class="site"><div class="wrap">eda-legalization-course — lessons-only GitHub Pages build. Canonical engine: shared/legalization-core.js (Node/Python parity: 0 DELTA).</div></footer>
+</body>
+</html>

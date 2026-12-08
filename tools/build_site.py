@@ -11,14 +11,18 @@ tools/labs-status.json ("active" | "coming-soon").
 Output layout (EN-first; /fr/ and /zh/ are added later as docs/fr/, docs/zh/ without restructuring —
 nav.js picks the language from the URL path and course-data.js carries per-language i18n buckets):
 
-  docs/index.html            course landing page: hero + the 12 labs in order with status badges
-  docs/assets/site.css       shared theme (light default, dark via [data-theme="dark"] + prefers-color-scheme)
-  docs/assets/course-data.js generated lab list + i18n (window.COURSE_DATA)
-  docs/assets/nav.js         shared top navigation shell (Course Home, Prev/Next lab, Light/Dark toggle
-                             persisted in localStorage["site-theme"], synced via the "storage" event)
+  docs/index.html                  course landing page: hero + the 12 labs in order with status badges
+  docs/assets/site.css             shared theme (light default, dark via [data-theme="dark"] + prefers-color-scheme)
+  docs/assets/course-data.js       generated lab list + i18n (window.COURSE_DATA)
+  docs/assets/nav.js               shared top navigation shell (Course Home, Prev/Next lab, Light/Dark toggle
+                                   persisted in localStorage["site-theme"], synced via the "storage" event)
+  docs/assets/legalization-core.js copy of shared/legalization-core.js (the canonical engine, bugs fixed)
+  docs/labs/lab-NN/index.html      lab landing page, rendered from tools/lab-pages/lab-NN.json
+  docs/labs/lab-NN/lessons/...     animated lessons (built by tools/build_lessons.py)
+  docs/labs/lab-NN/lab/...         interactive browser lab, copied from lab-src/lab-NN/ (labs 02, 03)
 
-Every lab page built later includes the same three assets and sets window.COURSE_BASE to its relative
-path to docs/ (e.g. "../../" from docs/labs/lab-02/), plus <body data-lab="02"> for Prev/Next.
+Every lab page includes the shared assets, sets window.COURSE_BASE = "../../" and <body data-lab="NN">
+so the nav fills Prev/Next lab links.
 """
 from __future__ import annotations
 
@@ -234,6 +238,102 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+LAB_PAGE_CSS = """
+/* lab landing page */
+.lab-hero { padding: 2rem 0 1rem; }
+.lab-hero .crumb { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.lab-hero h1 { font-family: var(--display); font-size: 2rem; margin: 0.2rem 0 0.4rem; }
+.lab-hero .lede { color: var(--muted); max-width: 46rem; margin: 0 0 0.5rem; }
+.bridge { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.6rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 0.8rem 0; max-width: 46rem; }
+.bridge .lbl, .handoff .lbl { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: block; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin: 1.2rem 0; overflow: hidden; }
+.panel > .panel-head { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.panel > .panel-head .sub { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.panel iframe { display: block; width: 100%; border: 0; }
+.panel .lesson-frame { height: 560px; }
+.panel .lab-frame { height: 780px; }
+.handoff { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.6rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1rem 0 2.5rem; max-width: 46rem; }
+.handoff a { font-weight: 700; }
+"""
+
+LAB_PAGE_TMPL = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} — {course}</title>
+  <script>{bootstrap}</script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>{lab_css}</style>
+  <script>window.COURSE_BASE = "../../";</script>
+  <script src="../../assets/course-data.js"></script>
+  <script src="../../assets/nav.js" defer></script>
+</head>
+<body data-lab="{lab_id}">
+  <header class="top" id="site-top"></header>
+  <main class="wrap">
+    <section class="lab-hero">
+      <span class="crumb">Lab {lab_id} · {module} · {tool}</span>
+      <h1>{title}</h1>
+      <p class="lede">{concept}</p>
+      <p class="bridge"><span class="lbl">From the previous lab</span>{bridge}</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span>Animated lesson{parts_note}</span><span class="sub">silent draft voice — word timings estimated</span></div>
+      <iframe class="lesson-frame" src="lessons/index.html" title="Animated lesson — Lab {lab_id}"></iframe>
+    </section>
+{lab_section}
+    <p class="handoff"><span class="lbl">Handoff</span>{handoff} <a href="{next_href}">Open Lab {next_id} →</a></p>
+  </main>
+  <footer class="site"><div class="wrap">{footer}</div></footer>
+</body>
+</html>
+"""
+
+
+def render_lab_pages(out: Path, labs):
+    """Render docs/labs/lab-NN/index.html from tools/lab-pages/lab-NN.json + copy lab-src widgets."""
+    pages_dir = ROOT / "tools" / "lab-pages"
+    lab_src = ROOT / "lab-src"
+    by_id = {l["id"]: l for l in labs}
+    for pf in sorted(pages_dir.glob("lab-*.json")) if pages_dir.exists() else []:
+        desc = json.loads(pf.read_text(encoding="utf-8"))
+        lab = by_id[desc["id"]]
+        lab_dir = out / "labs" / f"lab-{lab['id']}"
+        lab_dir.mkdir(parents=True, exist_ok=True)
+        next_lab = by_id.get(f"{int(lab['id']) + 1:02d}")
+        lab_section = ""
+        if desc.get("lab_widget"):
+            lab_section = (
+                '    <section class="panel">\n'
+                f'      <div class="panel-head"><span>{esc(desc["lab_widget"])}</span>'
+                '<span class="sub">powered by assets/legalization-core.js</span></div>\n'
+                '      <iframe class="lab-frame" src="lab/index.html" title="Browser lab"></iframe>\n'
+                '    </section>\n'
+            )
+        html = LAB_PAGE_TMPL.format(
+            title=esc(lab["title"]), course=esc(I18N_EN["courseTitle"]), bootstrap=THEME_BOOTSTRAP,
+            lab_css=LAB_PAGE_CSS, lab_id=lab["id"], module=esc(lab["module"]), tool=esc(lab["tool"]),
+            concept=esc(lab["concept"]), bridge=esc(desc.get("bridge", "")),
+            parts_note=f' — {desc["lesson_parts"]} part(s)' if desc.get("lesson_parts") else "",
+            lab_section=lab_section,
+            handoff=esc(desc.get("handoff", "")),
+            next_href=(f"../lab-{next_lab['id']}/" if next_lab else "../../index.html"),
+            next_id=(next_lab["id"] if next_lab else "—"),
+            footer=esc(I18N_EN["footerNote"]),
+        )
+        (lab_dir / "index.html").write_text(html, encoding="utf-8")
+        src = lab_src / f"lab-{lab['id']}"
+        if src.exists():
+            import shutil
+            dst = lab_dir / "lab"
+            if dst.exists():
+                shutil.rmtree(dst)
+            shutil.copytree(src, dst)
+        print(f"  lab page: docs/labs/lab-{lab['id']}/index.html"
+              + (" + lab widget" if src.exists() else ""))
+
+
 def build(map_path: Path, status_path: Path, out: Path):
     labs = parse_map(map_path)
     status = json.loads(status_path.read_text(encoding="utf-8"))["labs"]
@@ -253,6 +353,14 @@ def build(map_path: Path, status_path: Path, out: Path):
     (assets / "course-data.js").write_text(
         "window.COURSE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8"
     )
+    # the canonical engine ships with the site so the browser labs run the fixed core
+    import shutil
+    shutil.copyfile(ROOT / "shared" / "legalization-core.js", assets / "legalization-core.js")
+    shared_src = ROOT / "lab-src" / "shared"
+    if shared_src.exists():
+        for f in shared_src.iterdir():
+            if f.is_file():
+                shutil.copyfile(f, assets / f.name)
 
     T = I18N_EN
     cards = []
@@ -305,8 +413,9 @@ def build(map_path: Path, status_path: Path, out: Path):
 </html>
 """
     (out / "index.html").write_text(html, encoding="utf-8")
+    render_lab_pages(out, labs)
     n_active = sum(1 for l in labs if l["status"] == "active")
-    print(f"built {out}/index.html + assets from {map_path}")
+    print(f"built {out}/index.html + assets + lab pages from {map_path}")
     print(f"  labs: {len(labs)} (Lab {labs[0]['id']}..Lab {labs[-1]['id']}), active: {n_active}, coming soon: {len(labs) - n_active}")
 
 

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab 02 · Part 1 — The site and row grid</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<meta name="lesson:title" content="The site and row grid">
+<meta name="lesson:duration" content="53.8">
+<meta name="lesson:engine" content="5.4">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .transport { grid-template-columns: auto 1fr; }
+  .opts { grid-column: 1 / -1; justify-content: flex-start; }
+  .captions { font-size: 16px; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-en.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "placement", "pageTitle": {"en": "Lab 02 · Part 1 — The site and row grid"}, "eyebrow": {"en": "learn_legalization · animated lesson"}, "title": {"en": "The site and row grid"}, "lede": {"en": "Lab 01 left float coordinates behind; here they get a home: sites, rows, row bottoms. Drag a cell and watch the wirelength."}, "placement": {"run": "float", "base": {"cells": ["A", "B", "C", "D", "E", "F"], "nets": [["A", "B"], ["C", "D"], ["A", "C"], ["B", "D"], ["A", "B", "C", "D"], ["E", "F"]], "start": {"A": {"x": 3.7, "y": 1.2}, "B": {"x": 4.1, "y": 1.4}, "C": {"x": 5.2, "y": 2.3}, "D": {"x": 8.4, "y": 3.8}, "E": {"x": 0.3, "y": 4.6}, "F": {"x": 10.2, "y": 0.4}}, "walls": {"min": 0, "max": 12}}, "runs": {"float": {"moves": 0, "start": {"A": {"x": 3.7, "y": 1.2}, "B": {"x": 4.1, "y": 1.4}, "C": {"x": 5.2, "y": 2.3}, "D": {"x": 8.4, "y": 3.8}, "E": {"x": 0.3, "y": 4.6}, "F": {"x": 10.2, "y": 0.4}}}}, "sizes": {"A": [2, 2], "B": [2, 2], "C": [2, 2], "D": [2, 2], "E": [1, 2], "F": [1, 2]}, "heat": {"chip": {"W": 12, "H": 6}, "nx": 12, "ny": 6, "cellW": 1, "cellH": 1, "capacity": 1000, "palette": [{"u": 0, "rgb": [255, 255, 255]}, {"u": 1, "rgb": [255, 255, 255]}], "maxC": 1, "tiles": [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]}, "floorBox": [36, 168, 344, 172], "claims": [{"positions": "start", "hpwl": 36}]}, "anchors": {"grid1": {"slide": 1, "en": "grid"}, "twelve2": {"slide": 2, "en": "twelve"}, "pitch2": {"slide": 2, "en": "pitch"}, "rows3": {"slide": 3, "en": "rows"}, "bottoms3": {"slide": 3, "en": "bottoms"}, "tall3": {"slide": 3, "en": "tall"}, "three4": {"slide": 4, "en": "three"}, "part5": {"slide": 5, "en": "part"}}, "cameras": {"floor": [208, 340, 760]}, "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 2.6}, "pauses": [{"after": "@three4", "sec": 2.2}], "initial": {"run": "float", "move": 0, "side": 0, "camera": "full", "dim": 1}, "timeline": [{"at": "@twelve2", "camera": "floor", "dim": 0.12}, {"at": "@three4+0.3", "dim": 0.12}, {"at": "slide:5", "camera": "full", "dim": 1}], "show": [{"show": "nets", "from": "start", "to": "end"}, {"show": "counter", "from": "start+0.6", "to": "end", "metric": "hpwl", "label": {"en": "wirelength"}}], "overlays": [{"from": "start", "to": "slide:2", "x": 3, "y": 4, "type": "headline", "text": {"en": "Lab 01 left **floats** — Lab 02 gives the **grid**"}}, {"from": "slide:2", "to": "slide:3", "x": 3, "y": 2, "type": "headline", "text": {"en": "**Sites**: twelve wide, pitch one"}}, {"from": "slide:3", "to": "slide:4", "x": 3, "y": 2, "type": "headline", "text": {"en": "Three **rows**"}}, {"from": "slide:3", "to": "slide:4", "x": 50, "y": 26, "type": "tags", "items": [{"at": "@bottoms3", "text": {"en": "bottoms **y 0, y 2, y 4**"}}, {"at": "@tall3", "text": {"en": "each row **##2##** sites tall"}}]}, {"from": "slide:4", "to": "slide:5", "x": 3, "y": 4, "type": "headline", "text": {"en": "Is **y three** a row bottom?"}}, {"from": "slide:5", "to": "end", "x": 3, "y": 2, "type": "headline", "text": {"en": "No — **0, 2, 4**"}}, {"from": "@part5", "to": "end", "x": 46, "y": 72, "type": "tag", "text": {"en": "part 2: **footprints**, edges, bounds"}}, {"from": "@three4+0.3", "to": "slide:5", "x": 2, "y": 10, "type": "question", "q": 0, "width": 44}], "questions": [{"at": "@three4+0.3", "text": {"en": "A cell reports y = 3. Is y three a row bottom on this chip?", "fr": "Une cellule annonce y = 3. Y trois est-il un fond de rangée sur cette puce ?"}, "hint": {"en": "The chip is six sites high; rows are two sites tall.", "fr": "La puce fait six sites de haut ; chaque rangée fait deux sites de haut."}, "options": [{"label": {"en": "Yes — any height is fine", "fr": "Oui — n'importe quelle hauteur convient"}, "reply": {"en": "Not quite — rows occupy fixed bands; y three sits between rows.", "fr": "Pas tout à fait — les rangées occupent des bandes fixes ; y trois tombe entre deux rangées."}, "correct": false}, {"label": {"en": "No — bottoms are y 0, 2 and 4 only", "fr": "Non — les fonds sont y 0, 2 et 4 uniquement"}, "reply": {"en": "**Right** — row bottoms are y 0, y 2 and y 4; anything else floats between rows.", "fr": "**Exact** — les fonds de rangée sont y 0, y 2 et y 4 ; tout le reste flotte entre les rangées."}, "correct": true}]}], "chapters": [{"at": "start", "title": {"en": "The grid"}}, {"at": "slide:3", "title": {"en": "Rows"}}, {"at": "slide:5", "title": {"en": "Recap"}}]}, "timing": {"lang": "en", "slides": [1, 5], "source": "draft", "words": "estimated", "duration": 53.812, "sentences": [{"slide": 1, "text": "Lab 01 left you with floating coordinates.", "start": 0.25, "end": 2.828, "pause_after": 0.55, "words": [{"w": "Lab", "t": 0.25}, {"w": "01", "t": 0.494}, {"w": "left", "t": 0.68}, {"w": "you", "t": 0.982}, {"w": "with", "t": 1.226}, {"w": "floating", "t": 1.528}, {"w": "coordinates.", "t": 2.062}]}, {"slide": 1, "text": "Lab 02 gives them a home: the invisible grid of sites and rows that every chip is built on.", "start": 3.378, "end": 9.122, "pause_after": 1.4500000000000002, "words": [{"w": "Lab", "t": 3.378}, {"w": "02", "t": 3.622}, {"w": "gives", "t": 3.808}, {"w": "them", "t": 4.168}, {"w": "a", "t": 4.47}, {"w": "home:", "t": 4.598}, {"w": "the", "t": 5.138}, {"w": "invisible", "t": 5.382}, {"w": "grid", "t": 5.974}, {"w": "of", "t": 6.276}, {"w": "sites", "t": 6.462}, {"w": "and", "t": 6.822}, {"w": "rows", "t": 7.066}, {"w": "that", "t": 7.368}, {"w": "every", "t": 7.67}, {"w": "chip", "t": 8.03}, {"w": "is", "t": 8.332}, {"w": "built", "t": 8.518}, {"w": "on.", "t": 8.878}]}, {"slide": 2, "text": "The chip is twelve sites wide and six sites high.", "start": 10.572, "end": 13.592, "pause_after": 0.55, "words": [{"w": "The", "t": 10.572}, {"w": "chip", "t": 10.816}, {"w": "is", "t": 11.118}, {"w": "twelve", "t": 11.304}, {"w": "sites", "t": 11.722}, {"w": "wide", "t": 12.082}, {"w": "and", "t": 12.384}, {"w": "six", "t": 12.628}, {"w": "sites", "t": 12.872}, {"w": "high.", "t": 13.232}]}, {"slide": 2, "text": "The site pitch is one: sites are the smallest addressable squares of the floor.", "start": 14.142, "end": 19.13, "pause_after": 1.4500000000000002, "words": [{"w": "The", "t": 14.142}, {"w": "site", "t": 14.386}, {"w": "pitch", "t": 14.688}, {"w": "is", "t": 15.048}, {"w": "one:", "t": 15.234}, {"w": "sites", "t": 15.716}, {"w": "are", "t": 16.076}, {"w": "the", "t": 16.32}, {"w": "smallest", "t": 16.564}, {"w": "addressable", "t": 17.098}, {"w": "squares", "t": 17.806}, {"w": "of", "t": 18.282}, {"w": "the", "t": 18.468}, {"w": "floor.", "t": 18.712}]}, {"slide": 3, "text": "The six rows of height pile into three rows.", "start": 20.58, "end": 23.298, "pause_after": 0.55, "words": [{"w": "The", "t": 20.58}, {"w": "six", "t": 20.824}, {"w": "rows", "t": 21.068}, {"w": "of", "t": 21.37}, {"w": "height", "t": 21.556}, {"w": "pile", "t": 21.974}, {"w": "into", "t": 22.276}, {"w": "three", "t": 22.578}, {"w": "rows.", "t": 22.938}]}, {"slide": 3, "text": "Their bottoms sit at y zero, y two and y four, and each row is two sites tall.", "start": 23.848, "end": 29.006, "pause_after": 1.4500000000000002, "words": [{"w": "Their", "t": 23.848}, {"w": "bottoms", "t": 24.208}, {"w": "sit", "t": 24.684}, {"w": "at", "t": 24.928}, {"w": "y", "t": 25.114}, {"w": "zero,", "t": 25.242}, {"w": "y", "t": 25.782}, {"w": "two", "t": 25.91}, {"w": "and", "t": 26.154}, {"w": "y", "t": 26.398}, {"w": "four,", "t": 26.526}, {"w": "and", "t": 27.066}, {"w": "each", "t": 27.31}, {"w": "row", "t": 27.612}, {"w": "is", "t": 27.856}, {"w": "two", "t": 28.042}, {"w": "sites", "t": 28.286}, {"w": "tall.", "t": 28.646}]}, {"slide": 4, "text": "A cell reports its position as y three.", "start": 30.456, "end": 32.872, "pause_after": 2.2, "words": [{"w": "A", "t": 30.456}, {"w": "cell", "t": 30.584}, {"w": "reports", "t": 30.886}, {"w": "its", "t": 31.362}, {"w": "position", "t": 31.606}, {"w": "as", "t": 32.14}, {"w": "y", "t": 32.326}, {"w": "three.", "t": 32.454}]}, {"slide": 4, "text": "Is y three a row bottom on this chip?", "start": 35.072, "end": 37.384, "pause_after": 1.4500000000000002, "words": [{"w": "Is", "t": 35.072}, {"w": "y", "t": 35.258}, {"w": "three", "t": 35.386}, {"w": "a", "t": 35.746}, {"w": "row", "t": 35.874}, {"w": "bottom", "t": 36.118}, {"w": "on", "t": 36.536}, {"w": "this", "t": 36.722}, {"w": "chip?", "t": 37.024}]}, {"slide": 5, "text": "No.", "start": 38.834, "end": 39.078, "pause_after": 0.55, "words": [{"w": "No.", "t": 38.834}]}, {"slide": 5, "text": "Row bottoms are y zero, y two and y four; anything else floats between rows.", "start": 39.628, "end": 44.634, "pause_after": 0.55, "words": [{"w": "Row", "t": 39.628}, {"w": "bottoms", "t": 39.872}, {"w": "are", "t": 40.348}, {"w": "y", "t": 40.592}, {"w": "zero,", "t": 40.72}, {"w": "y", "t": 41.26}, {"w": "two", "t": 41.388}, {"w": "and", "t": 41.632}, {"w": "y", "t": 41.876}, {"w": "four;", "t": 42.004}, {"w": "anything", "t": 42.544}, {"w": "else", "t": 43.078}, {"w": "floats", "t": 43.38}, {"w": "between", "t": 43.798}, {"w": "rows.", "t": 44.274}]}, {"slide": 5, "text": "Sites and rows are the stage.", "start": 45.184, "end": 46.996, "pause_after": 0.55, "words": [{"w": "Sites", "t": 45.184}, {"w": "and", "t": 45.544}, {"w": "rows", "t": 45.788}, {"w": "are", "t": 46.09}, {"w": "the", "t": 46.334}, {"w": "stage.", "t": 46.578}]}, {"slide": 5, "text": "In part 2 we add how big a cell is, and where it may go.", "start": 47.546, "end": 51.212, "pause_after": 2.6, "words": [{"w": "In", "t": 47.546}, {"w": "part", "t": 47.732}, {"w": "2", "t": 48.034}, {"w": "we", "t": 48.162}, {"w": "add", "t": 48.348}, {"w": "how", "t": 48.592}, {"w": "big", "t": 48.836}, {"w": "a", "t": 49.08}, {"w": "cell", "t": 49.208}, {"w": "is,", "t": 49.51}, {"w": "and", "t": 49.934}, {"w": "where", "t": 50.178}, {"w": "it", "t": 50.538}, {"w": "may", "t": 50.724}, {"w": "go.", "t": 50.968}]}]}, "lang": "en", "storageKey": "lab-02-part-1-speed"});
+</script>
+</body>
+</html>

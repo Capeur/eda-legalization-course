@@ -1,0 +1,7 @@
+{
+  "id": "03",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — the five-rule legality checker",
+  "bridge": "Lab 02 gave the grid in one sentence: sites, rows, footprints, bounds. Lab 03 owns the formal test: the five rules and the verdict.",
+  "handoff": "Detecting illegality is step one — next, what happens if we just snap every floating cell to its nearest site?"
+}

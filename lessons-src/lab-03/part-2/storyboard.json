@@ -1,0 +1,567 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 03 · Part 2 — The verdict and the report"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "The verdict and the report"
+ },
+ "lede": {
+  "en": "One verdict (legal / illegal) plus the reason list. Diagnose the overlap starter, fix it by hand, then on to snapping."
+ },
+ "placement": {
+  "run": "float",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 3.7,
+     "y": 1.2
+    },
+    "B": {
+     "x": 4.1,
+     "y": 1.4
+    },
+    "C": {
+     "x": 5.2,
+     "y": 2.3
+    },
+    "D": {
+     "x": 8.4,
+     "y": 3.8
+    },
+    "E": {
+     "x": 0.3,
+     "y": 4.6
+    },
+    "F": {
+     "x": 10.2,
+     "y": 0.4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "float": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 3.7,
+      "y": 1.2
+     },
+     "B": {
+      "x": 4.1,
+      "y": 1.4
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   },
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 36
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   }
+  ]
+ },
+ "anchors": {
+  "verdict1": {
+   "slide": 1,
+   "en": "verdict"
+  },
+  "seed2": {
+   "slide": 2,
+   "en": "starter"
+  },
+  "flip3": {
+   "slide": 3,
+   "en": "flip"
+  },
+  "pairs4": {
+   "slide": 4,
+   "en": "pairs"
+  },
+  "lab4": {
+   "slide": 5,
+   "en": "Lab"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@pairs4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "float",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "@seed2",
+   "run": "seed"
+  },
+  {
+   "at": "@flip3",
+   "run": "float"
+  },
+  {
+   "at": "@pairs4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "nets",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "@seed2",
+   "to": "@flip3"
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "One **verdict**, and why"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "The starter: **3 overlap pairs**"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Drag them apart — watch it **flip**"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**How many** pairs at one spot?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Next: **snap** every float"
+   }
+  },
+  {
+   "from": "@lab4",
+   "to": "end",
+   "x": 46,
+   "y": 72,
+   "type": "tag",
+   "text": {
+    "en": "snap to nearest site → **Lab 04**"
+   }
+  },
+  {
+   "from": "@pairs4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@pairs4+0.3",
+   "text": {
+    "en": "Two cells, A and B, both sit at (4, 2). How many overlap pairs does the report list?",
+    "fr": "Deux cellules, A et B, sont toutes deux en (4, 2). Combien de paires de chevauchement le rapport liste-t-il ?"
+   },
+   "hint": {
+    "en": "Count the pairs among the cells on that one spot.",
+    "fr": "Comptez les paires parmi les cellules sur ce seul emplacement."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Zero — same spot is legal",
+      "fr": "Zéro — le même emplacement est légal"
+     },
+     "reply": {
+      "en": "No — sharing a site interior is exactly what OVERLAP forbids.",
+      "fr": "Non — partager l'intérieur d'un site est exactement ce que OVERLAP interdit."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "One — the pair A/B",
+      "fr": "Une — la paire A/B"
+     },
+     "reply": {
+      "en": "**Right** — two cells on one spot make exactly one overlap pair (three stacked cells would make three).",
+      "fr": "**Exact** — deux cellules sur un même emplacement font exactement une paire de chevauchement (trois cellules empilées en feraient trois)."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "Three — like the starter",
+      "fr": "Trois — comme le départ"
+     },
+     "reply": {
+      "en": "The starter stacks three cells; with only A and B there is just one pair.",
+      "fr": "Le départ empile trois cellules ; avec seulement A et B il n'y a qu'une paire."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Verdict"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Report"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

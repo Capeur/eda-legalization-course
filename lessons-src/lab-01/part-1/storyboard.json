@@ -1,0 +1,546 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 01 · Part 1 — Welcome to legalization"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "Welcome to legalization for EDA"
+ },
+ "lede": {
+  "en": "What legalization is, the two learning tracks, and the toy chip we will use in all twelve labs."
+ },
+ "placement": {
+  "run": "float",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 3.7,
+     "y": 1.2
+    },
+    "B": {
+     "x": 4.1,
+     "y": 1.4
+    },
+    "C": {
+     "x": 5.2,
+     "y": 2.3
+    },
+    "D": {
+     "x": 8.4,
+     "y": 3.8
+    },
+    "E": {
+     "x": 0.3,
+     "y": 4.6
+    },
+    "F": {
+     "x": 10.2,
+     "y": 0.4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "float": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 3.7,
+      "y": 1.2
+     },
+     "B": {
+      "x": 4.1,
+      "y": 1.4
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   }
+  },
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 36
+   }
+  ]
+ },
+ "anchors": {
+  "placement1": {
+   "slide": 1,
+   "en": "placement"
+  },
+  "floating1": {
+   "slide": 1,
+   "en": "floating"
+  },
+  "tracks2": {
+   "slide": 2,
+   "en": "tracks"
+  },
+  "twelve2": {
+   "slide": 2,
+   "en": "twelve"
+  },
+  "toy3": {
+   "slide": 3,
+   "en": "toy"
+  },
+  "rows3": {
+   "slide": 3,
+   "en": "rows"
+  },
+  "cells3": {
+   "slide": 3,
+   "en": "cells"
+  },
+  "floats4": {
+   "slide": 4,
+   "en": "floating"
+  },
+  "grid5": {
+   "slide": 5,
+   "en": "grid"
+  },
+  "lab2": {
+   "slide": 5,
+   "en": "Lab"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@floats4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "float",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "@rows3",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@floats4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "nets",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "From placement to **legalization**"
+   },
+   "sub": {
+    "en": "snap, then remove **overlaps**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Two **tracks**, twelve labs"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "The **running toy**"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 50,
+   "y": 26,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@rows3",
+     "text": {
+      "en": "bottoms **y 0, y 2, y 4**"
+     }
+    },
+    {
+     "at": "@cells3",
+     "text": {
+      "en": "cells **A–F**, six nets"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Can **floats** go in as they are?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "No — first the **grid**"
+   }
+  },
+  {
+   "from": "@lab2",
+   "to": "end",
+   "x": 46,
+   "y": 72,
+   "type": "tag",
+   "text": {
+    "en": "sites · rows · **footprints** → Lab 02"
+   }
+  },
+  {
+   "from": "@floats4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@floats4+0.3",
+   "text": {
+    "en": "Cell A floats near (3.7, 1.2). Can floating coordinates go straight onto the chip, as they are?",
+    "fr": "La cellule A flotte près de (3,7 ; 1,2). Des coordonnées flottantes peuvent-elles entrer telles quelles dans la puce ?"
+   },
+   "hint": {
+    "en": "Think about what a chip floor is made of: discrete sites and rows.",
+    "fr": "Réfléchissez à ce dont est fait le plan de la puce : des sites et des rangées discrets."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Yes — the placer already picked good positions",
+      "fr": "Oui — le placeur a déjà choisi de bonnes positions"
+     },
+     "reply": {
+      "en": "Not quite — the placer minimizes wirelength on floats; the chip only accepts whole sites and row bottoms.",
+      "fr": "Pas tout à fait — le placeur minimise la longueur de fil sur des flottants ; la puce n'accepte que des sites entiers et des fonds de rangée."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "No — cells must land on sites and rows first",
+      "fr": "Non — les cellules doivent d'abord tomber sur des sites et des rangées"
+     },
+     "reply": {
+      "en": "**Right** — and they must not cover the same site. Lab 02 builds exactly that grid.",
+      "fr": "**Exact** — et elles ne doivent pas couvrir le même site. La Lab 02 construit précisément cette grille."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "Only if the wires are short enough",
+      "fr": "Seulement si les fils sont assez courts"
+     },
+     "reply": {
+      "en": "Wirelength is a metric, not a rule — legality comes from the grid.",
+      "fr": "La longueur de fil est une métrique, pas une règle — la légalité vient de la grille."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Welcome"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "The toy"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

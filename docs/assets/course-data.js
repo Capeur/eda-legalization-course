@@ -10,7 +10,7 @@ window.COURSE_DATA = {
    "tool": "intro",
    "concept": "The two learning tracks; legalization = snap + overlap removal after global placement",
    "href": "labs/lab-01/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "02",
@@ -20,7 +20,7 @@ window.COURSE_DATA = {
    "tool": "site-row-model",
    "concept": "Site pitch, row height / row bottoms, cell width in sites = footprint, half-open intervals, whole-rectangle bounds",
    "href": "labs/lab-02/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "03",
@@ -30,7 +30,7 @@ window.COURSE_DATA = {
    "tool": "legality-metrics",
    "concept": "The 5 legality rules + verdict (ROW / SITE / BOUNDS / FIXED / OVERLAP) and the legality report",
    "href": "labs/lab-03/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "04",

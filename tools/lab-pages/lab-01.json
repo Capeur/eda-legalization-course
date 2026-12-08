@@ -1,0 +1,7 @@
+{
+  "id": "01",
+  "lesson_parts": 1,
+  "lab_widget": null,
+  "bridge": "You finished learn_placement, so you have global placements with floating coordinates. This course turns float into legal.",
+  "handoff": "Before we can legalize a chip, we need the exact grid rules — sites, rows, and footprints."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "02",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — drag cells on the site/row grid",
+  "bridge": "Lab 01 left you with floating coordinates — Lab 02 gives them a home: the chip's site/row grid (sites, row bottoms, footprints, half-open edges, whole-rect bounds).",
+  "handoff": "Now that we have the grid, how do we formally test whether a placement is legal?"
+}
