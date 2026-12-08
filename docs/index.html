@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legalization for EDA — course</title>
+  <meta name="description" content="From floating global-placement coordinates to legal cells on the site/row grid — 12 labs, one running chip.">
+  <script>(function () {
+  var KEY = "site-theme", root = document.documentElement;
+  function sysDark() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+  var t = null; try { t = localStorage.getItem(KEY); } catch (e) {}
+  root.dataset.theme = (t === "dark" || t === "light") ? t : (sysDark() ? "dark" : "light");
+})();</script>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script>window.COURSE_BASE = "./";</script>
+  <script src="./assets/course-data.js"></script>
+  <script src="./assets/nav.js" defer></script>
+</head>
+<body>
+  <header class="top" id="site-top"></header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Legalization for EDA</h1>
+      <p class="lede">From floating global-placement coordinates to legal cells on the site/row grid — 12 labs, one running chip.</p>
+      <p class="prereq">Prerequisite: learn_placement (global placement). Read this course after it.</p>
+    </section>
+    <section class="labs" id="labs">
+      <h2>The 12 labs</h2>
+      <p class="sub">One idea per lab, in order. Boundaries come from the course CURRICULUM_MAP.</p>
+      <ul class="lab-grid">
+      <li class="lab-card" data-lab="01">
+        <span class="num">Lab 01 · module00-00-intro</span>
+        <h3>Welcome to legalization</h3>
+        <p class="concept">The two learning tracks; legalization = snap + overlap removal after global placement</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="02">
+        <span class="num">Lab 02 · module01-01</span>
+        <h3>Site and row model</h3>
+        <p class="concept">Site pitch, row height / row bottoms, cell width in sites = footprint, half-open intervals, whole-rectangle bounds</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="03">
+        <span class="num">Lab 03 · module01-03</span>
+        <h3>Legality metrics</h3>
+        <p class="concept">The 5 legality rules + verdict (ROW / SITE / BOUNDS / FIXED / OVERLAP) and the legality report</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="04">
+        <span class="num">Lab 04 · module02-01</span>
+        <h3>Greedy site/row snap</h3>
+        <p class="concept">Greedy snap float → nearest site / row bottom, per-cell snap cost, half-site tie rule; **snap ≠ legal**</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="05">
+        <span class="num">Lab 05 · module02-03</span>
+        <h3>Overlap removal in rows</h3>
+        <p class="concept">In-row push-right / shift-until-no-overlap, left-to-right cursor pack keeping order (disp 6 / HPWL 32 on the seed)</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="06">
+        <span class="num">Lab 06 · module02-05</span>
+        <h3>Abacus row packing</h3>
+        <p class="concept">Abacus: per-cell trial of every row, min L1 displacement, smaller-x tie-break, cluster compaction (disp 4 / HPWL 38, B(4,0), C(4,4); 4 is provably minimal)</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="07">
+        <span class="num">Lab 07 · module02-07</span>
+        <h3>Tetris-style row packing</h3>
+        <p class="concept">Tetris: nearest-row assignment first, then left-to-right slot fill in original-x order, no cross-row moves after assignment (disp 6 / HPWL 32)</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="08">
+        <span class="num">Lab 08 · module03-01</span>
+        <h3>Fixed macros</h3>
+        <p class="concept">Fixed macro obstacles locked at (x, y) (D at (8,4)): forbidden zone, FIXED rule, failed search ≠ infeasible</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="09">
+        <span class="num">Lab 09 · module03-03</span>
+        <h3>Displacement vs HPWL</h3>
+        <p class="concept">L1 displacement (lower-left) vs HPWL on centers, before/after; cost = HPWL + λ·disp and the λ flip (38/42 at λ=1 → 58/62 at λ=5); reference packing (HPWL 50 / disp 14)</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="10">
+        <span class="num">Lab 10 · module04-01</span>
+        <h3>Detailed vs global</h3>
+        <p class="concept">Global (fast snap/pack) vs detailed (multi-row Abacus) pipeline contrast: quality vs runtime, when each wins</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="11">
+        <span class="num">Lab 11 · module05-01</span>
+        <h3>Offline benchmark compare</h3>
+        <p class="concept">Shared benchmark harness: legality, displacement, HPWL, runtime vs a reference (offline, **planned**)</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      <li class="lab-card" data-lab="12">
+        <span class="num">Lab 12 · module99-00</span>
+        <h3>Wrap</h3>
+        <p class="concept">Course takeaway (snap vs pack vs macros) + next course (learn_routing / congestion-aware)</p>
+        <span class="badge soon">Coming soon</span>
+      </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">eda-legalization-course — lessons-only GitHub Pages build. Canonical engine: shared/legalization-core.js (Node/Python parity: 0 DELTA).</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "labs": {
+    "01": "coming-soon",
+    "02": "coming-soon",
+    "03": "coming-soon",
+    "04": "coming-soon",
+    "05": "coming-soon",
+    "06": "coming-soon",
+    "07": "coming-soon",
+    "08": "coming-soon",
+    "09": "coming-soon",
+    "10": "coming-soon",
+    "11": "coming-soon",
+    "12": "coming-soon"
+  },
+  "note": "flip a lab to \"active\" when its pages exist under docs/labs/lab-NN/; the landing page and nav read this file"
+}

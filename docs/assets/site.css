@@ -1,0 +1,63 @@
+/* eda-legalization-course shared theme. Tokens match the course platform (platform/assets/site.css). */
+:root {
+  --bg: #f3efe6; --surface: #fffdf8; --surface2: #efe8db; --ink: #1c2421; --muted: #5c675f;
+  --accent: #0f6b5c; --accent-hover: #0b5347; --accent-soft: #d7efe8; --line: #d5cdc0;
+  --ok: #1f7a4c; --ok-bg: #e4f5eb; --err: #a33b3b; --err-bg: #f8e6e6;
+  --radius: 12px; --shadow: 0 10px 30px rgba(28, 36, 33, 0.06);
+  --font: "Source Sans 3", "Segoe UI", sans-serif;
+  --display: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --max: 1000px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12100c; --surface: #1b1915; --surface2: #26231d; --ink: #ece7dc; --muted: #a8a294;
+    --accent: #4ec3ae; --accent-hover: #6fd4c1; --accent-soft: #1d3a34; --line: #37332b;
+    --ok: #5fce93; --ok-bg: #16301f; --err: #ef8f8f; --err-bg: #3a1f1f;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12100c; --surface: #1b1915; --surface2: #26231d; --ink: #ece7dc; --muted: #a8a294;
+  --accent: #4ec3ae; --accent-hover: #6fd4c1; --accent-soft: #1d3a34; --line: #37332b;
+  --ok: #5fce93; --ok-bg: #16301f; --err: #ef8f8f; --err-bg: #3a1f1f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+
+/* shared top navigation */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: center; justify-content: space-between; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.brand:hover { color: var(--accent); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.nav-links a:hover { color: var(--accent); }
+.nav-links a[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.theme-toggle { font: inherit; font-size: 0.92rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.7rem; height: 2rem; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* landing hero + lab grid */
+.hero { padding: 2.6rem 0 1.4rem; }
+.hero h1 { font-family: var(--display); font-size: 2.3rem; margin: 0 0 0.5rem; }
+.hero .lede { font-size: 1.1rem; color: var(--muted); max-width: 46rem; margin: 0 0 0.6rem; }
+.hero .prereq { font-size: 0.95rem; color: var(--muted); }
+.labs { padding-bottom: 3rem; }
+.labs h2 { font-family: var(--display); font-size: 1.5rem; margin: 1.2rem 0 0.2rem; }
+.labs .sub { color: var(--muted); margin: 0 0 1.2rem; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.lab-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.lab-card .num { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.lab-card h3 { margin: 0; font-size: 1.05rem; font-family: var(--display); }
+.lab-card h3 a { color: var(--ink); text-decoration: none; }
+.lab-card h3 a:hover { color: var(--accent); }
+.lab-card .concept { margin: 0; font-size: 0.92rem; color: var(--muted); flex: 1; }
+.badge { align-self: flex-start; font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 0.1rem 0.6rem; }
+.badge.active { color: var(--ok); background: var(--ok-bg); }
+.badge.soon { color: var(--muted); background: var(--surface2); }
+footer.site { border-top: 1px solid var(--line); background: var(--surface); padding: 1.2rem 0 2rem; color: var(--muted); font-size: 0.9rem; }

@@ -1,0 +1,58 @@
+# eda-legalization-course
+
+Unified standalone build of the 12-lab **learn_legalization** course (Lab 01 → Lab 12), lessons-only,
+published as GitHub Pages from `docs/`. Lab boundaries come from the course-level
+`tools/legalization-synthesis/CURRICULUM_MAP.md` in the workspace (vendored copy: `tools/CURRICULUM_MAP.md`).
+
+This repo is self-contained: `eda-learning/` and `eda-legalization-module-lab2/` are NOT modified —
+the Lab 02 standalone site stays untouched as the backup; code/patterns were ported read-only.
+
+## Layout
+
+```
+eda-legalization-course/
+├── docs/                     # GitHub Pages output (EN-first; /fr/ and /zh/ added later as docs/fr/, docs/zh/)
+│   ├── index.html            #   course landing: 12 labs in order with Active / Coming soon badges
+│   └── assets/               #   site.css · nav.js (shared top nav + theme toggle) · course-data.js (generated)
+├── shared/
+│   ├── instances.json        # the standard instances (single source of truth for instance data)
+│   ├── legalization-core.js  # canonical engine (ES module) — both upstream bugs FIXED
+│   └── legalization_core.py  # Python twin
+├── tests/
+│   ├── js_probe.mjs          # node runner for the JS core
+│   ├── test_core_parity.py   # Node-vs-Python parity: 0 DELTA on all standard instances
+│   └── smoke_site.py         # Playwright smoke test of docs/index.html (0 console errors, both themes)
+└── tools/
+    ├── build_site.py         # builds docs/ from CURRICULUM_MAP.md + labs-status.json
+    ├── CURRICULUM_MAP.md     # vendored copy of the workspace course map
+    └── labs-status.json      # per-lab build status ("active" | "coming-soon")
+```
+
+## The canonical engine fixes (see CURRICULUM_MAP.md → "Shared Engine Check")
+
+`shared/legalization-core.js` fixes both bugs still present in
+`eda-learning/platform/assets/legalization-core.js` on upstream main:
+
+- **(a) canonical Abacus** — `abacusLite`: increasing original x (ties by id), candidate starts
+  `[snap(x), 0]` only, min L1 cost, tie within `1e-12` → smaller x. On the tiny_legal overlap starter:
+  disp **4**, HPWL **38**, cost **42/58**, B(4,0), C(4,4) — not the divergent 44 / 48/64 / B(2,2) / C(4,0).
+- **(b) round-half-even snapping** — `snapX`/`snapY` use `roundHalfEven` (Python `round()`):
+  `snapX(2.5) = 2`, `snapX(3.5) = 4` — not `Math.round` half-up (`2.5 → 3`).
+- **(c) explicit 5-rule legality** — `legalityReport` / `ruleChecks`: ROW, SITE, BOUNDS, FIXED, OVERLAP
+  (half-open intervals: edge-touch is legal), validation first, canonical reason strings.
+
+## Commands
+
+```bash
+python3 tests/test_core_parity.py     # node vs python: 0 DELTA + goldens (needs node on PATH)
+python3 tools/build_site.py           # rebuild docs/ from the map + status
+python3 tests/smoke_site.py           # playwright smoke test (needs playwright + chromium)
+```
+
+## Conventions for lab pages (built in later steps)
+
+Each `docs/labs/lab-NN/` page includes `../../assets/{site.css,course-data.js,nav.js}`, sets
+`window.COURSE_BASE = "../../"` before nav.js, and `<body data-lab="NN">` so the shared nav fills
+Prev/Next lab links. Theme is `localStorage["site-theme"]` (`light`/`dark`), applied early by the
+inline bootstrap in `<head>`, toggled by `#theme-toggle`, synced via the `storage` event (same
+convention as the lesson-animator pages, so lesson iframes follow later).

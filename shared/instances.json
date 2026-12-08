@@ -1,0 +1,75 @@
+{
+  "tiny_legal": {
+    "chip": { "W": 12, "H": 6, "siteW": 1, "rowH": 2, "rows": [0, 2, 4] },
+    "cells": { "A": 2, "B": 2, "C": 2, "D": 2, "E": 1, "F": 1 },
+    "nets": [["A", "B"], ["C", "D"], ["A", "C"], ["B", "D"], ["A", "B", "C", "D"], ["E", "F"]],
+    "fixed": { "D": { "x": 8, "y": 4 } },
+    "starters": {
+      "overlap": {
+        "A": { "x": 4, "y": 2 }, "B": { "x": 4, "y": 2 }, "C": { "x": 4, "y": 2 },
+        "D": { "x": 8, "y": 4 }, "E": { "x": 0, "y": 4 }, "F": { "x": 10, "y": 0 }
+      },
+      "float": {
+        "A": { "x": 3.7, "y": 1.2 }, "B": { "x": 4.1, "y": 1.4 }, "C": { "x": 5.2, "y": 2.3 },
+        "D": { "x": 8.4, "y": 3.8 }, "E": { "x": 0.3, "y": 4.6 }, "F": { "x": 10.2, "y": 0.4 }
+      }
+    },
+    "reference": {
+      "A": { "x": 0, "y": 0 }, "B": { "x": 2, "y": 0 }, "C": { "x": 0, "y": 2 },
+      "D": { "x": 8, "y": 4 }, "E": { "x": 0, "y": 4 }, "F": { "x": 10, "y": 0 }
+    },
+    "notes": "The course's running toy: 12x6 chip, rows y in {0,2,4}, rowH 2, siteW 1, macro D fixed at (8,4). overlap starter = A,B,C stacked at (4,2); float starter = sloppy global place."
+  },
+  "half_site": {
+    "chip": { "W": 8, "H": 4, "siteW": 1, "rowH": 2, "rows": [0, 2] },
+    "cells": { "A": 2, "B": 2, "C": 2, "D": 2, "E": 1 },
+    "nets": [["A", "B"], ["C", "D"], ["A", "E"]],
+    "fixed": {},
+    "starters": {
+      "overlap": {
+        "A": { "x": 2.5, "y": 0.4 }, "B": { "x": 3.5, "y": 1.6 }, "C": { "x": 7.6, "y": 0.2 },
+        "D": { "x": -0.4, "y": 2.0 }, "E": { "x": 1.0, "y": 1.0 }
+      },
+      "float": {
+        "A": { "x": 2.5, "y": 0.4 }, "B": { "x": 3.5, "y": 1.6 }, "C": { "x": 7.6, "y": 0.2 },
+        "D": { "x": -0.4, "y": 2.0 }, "E": { "x": 1.0, "y": 1.0 }
+      }
+    },
+    "reference": null,
+    "notes": "Half-site ties: snapping rounds HALF-TO-EVEN (Python round): 2.5 -> 2 (not 3), 3.5 -> 4; clamp to [0, W-w]: 7.6 -> 8 -> 6, -0.4 -> 0. nearest_row breaks ties to the LOWER row: y=1.0 with rows [0,2] -> 0."
+  },
+  "macro_block": {
+    "chip": { "W": 8, "H": 6, "siteW": 1, "rowH": 2, "rows": [0, 2, 4] },
+    "cells": { "A": 2, "B": 2, "C": 2, "M": 2 },
+    "nets": [["A", "B"], ["B", "C"], ["A", "M"]],
+    "fixed": { "M": { "x": 2, "y": 0 } },
+    "starters": {
+      "overlap": {
+        "A": { "x": 0, "y": 0 }, "B": { "x": 1, "y": 0 }, "C": { "x": 4, "y": 0 }, "M": { "x": 2, "y": 0 }
+      },
+      "float": {
+        "A": { "x": 0.2, "y": 0.1 }, "B": { "x": 1.1, "y": 0.0 }, "C": { "x": 4.3, "y": 0.2 }, "M": { "x": 2.0, "y": 0.0 }
+      }
+    },
+    "reference": null,
+    "notes": "A fixed macro is a WALL on its row: M locked at (2,0) covering [2,4); the packer reserves that segment as blocked and pushes B past it without moving M."
+  },
+  "macro_jam": {
+    "chip": { "W": 12, "H": 6, "siteW": 1, "rowH": 2, "rows": [0, 2, 4] },
+    "cells": { "M": 3, "A": 2, "B": 2, "D": 2 },
+    "nets": [["M", "A"], ["A", "B"], ["M", "D"]],
+    "fixed": { "D": { "x": 8, "y": 4 } },
+    "starters": {
+      "overlap": {
+        "M": { "x": 6, "y": 4 }, "A": { "x": 0, "y": 0 }, "B": { "x": 2, "y": 0 }, "D": { "x": 8, "y": 4 }
+      },
+      "float": {
+        "M": { "x": 6.3, "y": 4.2 }, "A": { "x": 0.2, "y": 0.1 }, "B": { "x": 2.4, "y": 0.3 }, "D": { "x": 8.4, "y": 3.8 }
+      }
+    },
+    "reference": {
+      "M": { "x": 5, "y": 4 }, "A": { "x": 0, "y": 0 }, "B": { "x": 2, "y": 0 }, "D": { "x": 8, "y": 4 }
+    },
+    "notes": "M (width 3) at (6,4) covers [6,9) and overlaps fixed D on [8,10) of the top row. Push-right lands at x=10 but 10+3=13 > W=12: the row-preserving search FAILS and the clamp leaves the packing illegal — a failed search is NOT infeasibility. Abacus changes rows and finds the legal spot. The reference shows edge-touch against a fixed macro: M at (5,4) covers [5,8), D covers [8,10) — shared edge x=8 is legal (half-open)."
+  }
+}
