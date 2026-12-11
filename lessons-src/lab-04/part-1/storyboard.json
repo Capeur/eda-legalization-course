@@ -1,0 +1,713 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 04 · Part 1 — Float to grid: the greedy snap"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "The greedy snap"
+ },
+ "lede": {
+  "en": "Float to nearest site and row bottom: the snap rule, round-half-even ties (2.5→2, 3.5→4), and the snap cost — 4.4 all-cell vs 3.8 movable-only."
+ },
+ "placement": {
+  "run": "float",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 3.7,
+     "y": 1.2
+    },
+    "B": {
+     "x": 4.1,
+     "y": 1.4
+    },
+    "C": {
+     "x": 5.2,
+     "y": 2.3
+    },
+    "D": {
+     "x": 8.4,
+     "y": 3.8
+    },
+    "E": {
+     "x": 0.3,
+     "y": 4.6
+    },
+    "F": {
+     "x": 10.2,
+     "y": 0.4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "float": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 3.7,
+      "y": 1.2
+     },
+     "B": {
+      "x": 4.1,
+      "y": 1.4
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   },
+   "snapped": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 5,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 36
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 5,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   }
+  ]
+ },
+ "anchors": {
+  "repair1": {
+   "slide": 1,
+   "en": "repair"
+  },
+  "snap2": {
+   "slide": 2,
+   "en": "Snapping"
+  },
+  "rounds2": {
+   "slide": 2,
+   "en": "rounds"
+  },
+  "clamps2": {
+   "slide": 2,
+   "en": "clamps"
+  },
+  "jumps2": {
+   "slide": 2,
+   "en": "jumps"
+  },
+  "halftie2": {
+   "slide": 2,
+   "en": "half-site"
+  },
+  "starter3": {
+   "slide": 3,
+   "en": "starter"
+  },
+  "posA3": {
+   "slide": 3,
+   "en": "A is"
+  },
+  "posB3": {
+   "slide": 3,
+   "en": "B is"
+  },
+  "posC3": {
+   "slide": 3,
+   "en": "C is"
+  },
+  "posD3": {
+   "slide": 3,
+   "en": "D is"
+  },
+  "posE3": {
+   "slide": 3,
+   "en": "E at"
+  },
+  "posF3": {
+   "slide": 3,
+   "en": "F at"
+  },
+  "twofive4": {
+   "slide": 4,
+   "en": "two point five"
+  },
+  "cost5": {
+   "slide": 5,
+   "en": "costs"
+  },
+  "excl5": {
+   "slide": 5,
+   "en": "excluded"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@twofive4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "float",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "@snap2",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@twofive4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "@cost5",
+   "run": "snapped",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "nets",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Lab 03 said **illegal** — Lab 04: the first **repair**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Snap: **nearest site**, nearest **row bottom**"
+   }
+  },
+  {
+   "from": "@rounds2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 65,
+   "type": "eq",
+   "text": {
+    "en": "{x → nearest site@rounds2}, clamped@clamps2}"
+   }
+  },
+  {
+   "from": "@jumps2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 79,
+   "type": "eq",
+   "text": {
+    "en": "{y → nearest row@jumps2} · row tie → lower"
+   }
+  },
+  {
+   "from": "@halftie2",
+   "to": "slide:3",
+   "x": 50,
+   "y": 56,
+   "type": "tag",
+   "text": {
+    "en": "half-site tie → **even**: **##2.5##→##2##**, **##3.5##→##4##**"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "The **float** starter"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 52,
+   "y": 14,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@posA3",
+     "text": {
+      "en": "A (##3.7##, ##1.2##)"
+     }
+    },
+    {
+     "at": "@posB3",
+     "text": {
+      "en": "B (##4.1##, ##1.4##)"
+     }
+    },
+    {
+     "at": "@posC3",
+     "text": {
+      "en": "C (##5.2##, ##2.3##)"
+     }
+    },
+    {
+     "at": "@posD3",
+     "text": {
+      "en": "D (##8.4##, ##3.8##) — fixed"
+     }
+    },
+    {
+     "at": "@posE3",
+     "text": {
+      "en": "E (##0.3##, ##4.6##)"
+     }
+    },
+    {
+     "at": "@posF3",
+     "text": {
+      "en": "F (##10.2##, ##0.4##)"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "snapX(2.5): **2 or 3**?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**Two** — ties to even"
+   }
+  },
+  {
+   "from": "@cost5",
+   "to": "end",
+   "x": 46,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "all-cell L1 **##4.4##**"
+   }
+  },
+  {
+   "from": "@excl5",
+   "to": "end",
+   "x": 46,
+   "y": 40,
+   "type": "tag",
+   "text": {
+    "en": "movable-only **##3.8##** (fixed D's ##0.6## excluded)"
+   }
+  },
+  {
+   "from": "@cost5",
+   "to": "end",
+   "x": 46,
+   "y": 62,
+   "type": "tag",
+   "text": {
+    "en": "HPWL **36 → 32** — still illegal, part 2"
+   }
+  },
+  {
+   "from": "@twofive4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@twofive4+0.3",
+   "text": {
+    "en": "A cell sits at x = 2.5, exactly between sites 2 and 3. Which site does the greedy snap choose?",
+    "fr": "Une cellule est à x = 2,5, exactement entre les sites 2 et 3. Quel site l'alignement glouton choisit-il ?"
+   },
+   "hint": {
+    "en": "Think about what Python's round(2.5) returns.",
+    "fr": "Réfléchissez à ce que renvoie round(2.5) en Python."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Site 2 — ties round to even",
+      "fr": "Site 2 — les égalités vont au pair"
+     },
+     "reply": {
+      "en": "**Right** — round-half-even sends 2.5 to 2; only 3.5 goes up to 4.",
+      "fr": "**Exact** — demi-tour pair envoie 2,5 vers 2 ; seul 3,5 monte à 4."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "Site 3 — ties round up",
+      "fr": "Site 3 — les égalités montent"
+     },
+     "reply": {
+      "en": "That is Math.round's half-up rule — the JavaScript trap. Python rounds 2.5 to 2.",
+      "fr": "C'est la règle de Math.round — le piège de JavaScript. Python arrondit 2,5 à 2."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "No snapping on ties",
+      "fr": "Pas d'alignement en cas d'égalité"
+     },
+     "reply": {
+      "en": "The cell must land on a site; the tie rule only decides which one.",
+      "fr": "La cellule doit atterrir sur un site ; la règle d'égalité choisit lequel."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Bridge"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "The snap rule"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Float starter"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Ties and cost"
+   }
+  }
+ ]
+}

@@ -93,8 +93,10 @@ def main():
             page.goto(base + "/index.html", wait_until="load")
             page.wait_for_selector(".lab-card")
             ctx.check("landing: 12 lab cards", page.locator(".lab-card").count() == 12)
-            ctx.check("landing: labs 01-03 Active, 04+ Coming soon",
-                      [page.locator(".lab-card .badge").nth(i).inner_text() for i in range(4)] == ["Active"] * 3 + ["Coming soon"])
+            # batch-1 scope: labs 01-03 are Active (labs 04+ flip to Active when batch 2 lands;
+            # tests/test_batch2.py owns the full 01-06 badge check)
+            ctx.check("landing: labs 01-03 Active",
+                      [page.locator(".lab-card .badge").nth(i).inner_text() for i in range(3)] == ["Active"] * 3)
             page.locator('.lab-card[data-lab="01"] h3 a').click()
             page.wait_for_url("**/labs/lab-01/**")
             ctx.check("landing card links to Lab 01", "/labs/lab-01/" in page.url)

@@ -1,0 +1,7 @@
+{
+  "id": "04",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — Snap all + per-cell snap table + greedy-snap prefix stepper",
+  "bridge": "Lab 03's verdict on a raw global placement is 'illegal' for everything — Lab 04 performs the first repair: snap each cell to the nearest site and row bottom (round-half-even ties), and shows why snap is not yet legal.",
+  "handoff": "Snapping fixes rows and sites but leaves the overlaps — Lab 05 removes them inside each row."
+}

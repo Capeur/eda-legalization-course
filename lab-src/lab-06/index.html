@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06 browser lab — Abacus row pack</title>
+<script>(function(){var K="site-theme",r=document.documentElement;function s(){return window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches}var t=null;try{t=localStorage.getItem(K)}catch(e){}r.dataset.theme=(t==="dark"||t==="light")?t:(s()?"dark":"light");window.addEventListener("storage",function(e){if(e.key!==K)return;var v=e.newValue;r.dataset.theme=(v==="dark"||v==="light")?v:(s()?"dark":"light")});})();</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+  body { font-size: 16px; }
+  .lab-wrap { max-width: 1060px; margin: 0 auto; padding: 14px 16px 30px; }
+  h1 { font-family: var(--display); font-size: 1.4rem; margin: 0.2rem 0 0.2rem; }
+  .lede { color: var(--muted); margin: 0 0 0.8rem; }
+  .cols { display: grid; grid-template-columns: minmax(320px, 1.4fr) minmax(280px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  canvas#board { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); touch-action: none; outline: none; }
+  canvas#board:focus { border-color: var(--accent); }
+  .bar { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.6rem 0; }
+  .btn { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.9rem; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; margin-bottom: 0.8rem; }
+  .panel h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+  .metrics { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; font-family: var(--mono); font-size: 0.88rem; }
+  .metrics .k { color: var(--muted); }
+  #verdict { font-weight: 700; }
+  #verdict.legal { color: var(--ok); }
+  #verdict.illegal { color: var(--err); }
+  details.trace { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 1rem; margin-bottom: 0.8rem; }
+  details.trace summary { cursor: pointer; font-weight: 700; }
+  details.trace table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 0.78rem; margin-top: 0.5rem; }
+  details.trace th, details.trace td { border-bottom: 1px solid var(--line); padding: 0.15rem 0.35rem; text-align: left; vertical-align: top; }
+  details.trace th { color: var(--muted); }
+  details.trace tr.chosen td { background: var(--accent-soft); }
+  ol.challenges { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  ol.challenges li { padding-left: 0.2rem; }
+  ol.challenges .st { font-family: var(--mono); font-weight: 700; }
+  ol.challenges .pass .st { color: var(--ok); }
+  ol.challenges .fail .st { color: var(--muted); }
+  .score { font-family: var(--mono); font-weight: 700; margin-left: 0.6rem; }
+  .hint { color: var(--muted); font-size: 0.88rem; }
+  .quiz label { display: block; margin: 0.2rem 0; }
+  :root { --lab-chip: #efe8db; --lab-row: rgba(15,107,92,0.08); --lab-grid: #d5cdc0; --lab-net: #9f1239; }
+  :root[data-theme="dark"] { --lab-chip: #201d18; --lab-row: rgba(78,195,174,0.10); --lab-grid: #37332b; --lab-net: #ef8f8f; }
+</style>
+</head>
+<body>
+<div class="lab-wrap">
+  <h1>Lab 06 · browser lab — Abacus row pack</h1>
+  <p class="lede">The starter stacks A, B, C at (4, 2). Press <b>Apply Abacus</b>: every movable cell is tried on every row from [snapped x, 0], min L1 wins (tie within 1e-12 → smaller x). Golden: A(4,2), B(4,0), C(4,4) — disp 4 (certified minimum), HPWL 38. Open the trace for the hand-checkable decision table.</p>
+  <div class="cols">
+    <div>
+      <canvas id="board" width="720" height="360" aria-label="Chip floor: cells" tabindex="0"></canvas>
+      <div class="bar">
+        <label class="hint"><input type="checkbox" id="nets" checked> net boxes</label>
+        <button class="btn primary" id="apply" type="button">Apply Abacus</button>
+        <button class="btn" id="reset" type="button">Start / Reset</button>
+      </div>
+      <div class="panel">
+        <h2>Metrics (from the overlap starter)</h2>
+        <div class="metrics">
+          <span class="k">displacement (L1)</span><span id="disp">—</span>
+          <span class="k">HPWL</span><span id="hpwl">—</span>
+          <span class="k">overlap pairs</span><span id="ov">—</span>
+          <span class="k">verdict</span><span id="verdict">—</span>
+          <span class="k">certified minimum</span><span>4 (CP-SAT optimum, 48 optimal placements)</span>
+        </div>
+      </div>
+      <details class="trace" id="trace">
+        <summary>Abacus step trace — candidate rows, L1 costs, tie-break, chosen slot (live)</summary>
+        <table id="tracetable">
+          <thead><tr><th>cell (order)</th><th>candidate rows: y → cand x, L1 cost</th><th>tie-break</th><th>chosen</th></tr></thead>
+          <tbody><tr><td colspan="4" class="hint">not applied yet — press Apply Abacus</td></tr></tbody>
+        </table>
+      </details>
+    </div>
+    <div class="panel">
+      <h2>Challenges</h2>
+      <ol class="challenges" id="challenges"></ol>
+      <div class="bar">
+        <button class="btn primary" id="check" type="button">Check</button>
+        <span class="score" id="score" data-passed="0">0 / 5 passed</span>
+      </div>
+      <p class="hint">Nothing passes on load or after Start/Reset — the quizzes need your answer, the Abacus challenges need your own Apply. (No λ slider here — the cost trade-off is Lab 09.)</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

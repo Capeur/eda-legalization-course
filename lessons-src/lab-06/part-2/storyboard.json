@@ -1,0 +1,600 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 06 · Part 2 — Why four is minimal"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "Disp 4, HPWL 38 — certified minimal"
+ },
+ "lede": {
+  "en": "Abacus lands A(4,2) B(4,0) C(4,4): legal, displacement 4, HPWL 38. CP-SAT certifies 4 is the minimum over all legal placements (48 optima)."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "abacus": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   }
+  ]
+ },
+ "anchors": {
+  "result1": {
+   "slide": 1,
+   "en": "result"
+  },
+  "clusters2": {
+   "slide": 2,
+   "en": "clusters"
+  },
+  "certified3": {
+   "slide": 3,
+   "en": "certified"
+  },
+  "minimum4": {
+   "slide": 4,
+   "en": "minimum"
+  },
+  "lab7": {
+   "slide": 5,
+   "en": "Lab 07"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@minimum4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "slide:2",
+   "run": "abacus",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@minimum4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "highlight",
+   "from": "@result1",
+   "to": "end",
+   "ids": [
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Result: B(4,0) C(4,4) — disp **##4##**, HPWL **##38##**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**Clusters** compact toward the row origin past obstacles"
+   }
+  },
+  {
+   "from": "@clusters2",
+   "to": "slide:3",
+   "x": 46,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "fixed D blocks [8,10) on row y 4"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**Certified** minimum: CP-SAT says ##4##"
+   }
+  },
+  {
+   "from": "@certified3",
+   "to": "slide:4",
+   "x": 50,
+   "y": 26,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@certified3",
+     "text": {
+      "en": "optimum total displacement = **##4##**"
+     }
+    },
+    {
+     "at": "@certified3",
+     "text": {
+      "en": "**##48##** optimal placements"
+     }
+    },
+    {
+     "at": "@certified3",
+     "text": {
+      "en": "smallest possible max per-cell move = **##2##**"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Is 4 the true **minimum**?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Yes — **certified** minimum"
+   }
+  },
+  {
+   "from": "@lab7",
+   "to": "end",
+   "x": 46,
+   "y": 72,
+   "type": "tag",
+   "text": {
+    "en": "**Lab 07** freezes rows instead: Tetris-style packing"
+   }
+  },
+  {
+   "from": "@minimum4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@minimum4+0.3",
+   "text": {
+    "en": "Abacus reached total displacement 4 on the starter. Is 4 the minimum over ALL legal placements of the six cells, or just what this greedy pass found?",
+    "fr": "Abacus a atteint un déplacement total de 4 sur le départ. 4 est-il le minimum sur TOUS les placements légaux des six cellules, ou seulement ce que ce passage glouton a trouvé ?"
+   },
+   "hint": {
+    "en": "An exact solver (CP-SAT) enumerated every legal placement.",
+    "fr": "Un solveur exact (CP-SAT) a énuméré tous les placements légaux."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Just what Abacus found — other packings could do better",
+      "fr": "Seulement ce qu'Abacus a trouvé — d'autres pourraient faire mieux"
+     },
+     "reply": {
+      "en": "No — CP-SAT enumerated all legal placements: the optimum is exactly 4, reached by 48 of them.",
+      "fr": "Non — CP-SAT a énuméré tous les placements légaux : l'optimum est exactement 4, atteint par 48 d'entre eux."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Certified minimum — 4 is the true optimum (48 optimal placements)",
+      "fr": "Minimum certifié — 4 est le vrai optimum (48 placements optimaux)"
+     },
+     "reply": {
+      "en": "**Right** — the CP-SAT optimum over all legal placements is 4; Abacus is optimal here.",
+      "fr": "**Exact** — l'optimum CP-SAT sur tous les placements légaux est 4 ; Abacus est optimal ici."
+     },
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Result"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Clusters"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Certification"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

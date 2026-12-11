@@ -1,0 +1,7 @@
+{
+  "id": "06",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — Apply Abacus + collapsible live step-trace table",
+  "bridge": "Lab 05 pushed right and paid disp 6 — Abacus instead asks, for every cell, which row is cheapest, and packs clusters toward the row origin: disp 4, HPWL 38, B(4,0), C(4,4); 4 is the certified minimum.",
+  "handoff": "Abacus re-assigns rows optimally but is a detailed move — Lab 07 shows the Tetris-style alternative that freezes row assignment and packs in placement order."
+}

@@ -48,10 +48,13 @@ python3 tests/test_core_parity.py     # node vs python: 0 DELTA + goldens (needs
 python3 tools/build_site.py           # rebuild docs/ (site + lab pages + widgets + engine copy)
 python3 tools/build_lessons.py        # rebuild docs/labs/*/lessons (draft timing + player, engine v5.5)
 python3 tests/smoke_site.py           # landing smoke test (playwright + chromium)
-python3 tests/test_batch1.py          # batch-1 e2e: nav, auto-load, SA-hidden sandbox, checkpoints,
-                                      # theme sync, widgets, anti-gaming (playwright + chromium)
+python3 tests/test_batch1.py          # batch-1 e2e (labs 01-03): nav, auto-load, SA-hidden sandbox,
+                                      # checkpoints, theme sync, widgets, anti-gaming
+python3 tests/test_batch2.py          # batch-2 e2e (labs 04-06): same + snap stepper 0,0,1,3,3,3,
+                                      # push-right golden A(4,2)B(6,2)C(8,2) disp 6 / HPWL 32,
+                                      # Abacus disp 4 / HPWL 38 / B(4,0) C(4,4) + step-trace, no lambda slider
 SK=~/.vibe/skills/lesson-animator
-python3 $SK/scripts/check_lesson.py docs/labs/lab-0{1,2,3}/lessons/part-*/index.html --sheets build/check --no-perf   # 0 errors, 0 warnings
+python3 $SK/scripts/check_lesson.py docs/labs/lab-0{1,2,3,4,5,6}/lessons/part-*/index.html --sheets build/check --no-perf   # 0 errors, 0 warnings
 ```
 
 ## Conventions for lab pages (built in later steps)

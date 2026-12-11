@@ -1,0 +1,674 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 06 · Part 1 — Try every row: Abacus"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "Abacus tries every row"
+ },
+ "lede": {
+  "en": "For every cell Abacus tries all rows from [snapped x, 0], keeps the min L1 cost (tie within 1e-12 → smaller x): on the starter it lands B(4,0), C(4,4)."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "mid": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "abacus": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   }
+  ]
+ },
+ "anchors": {
+  "cheaper1": {
+   "slide": 1,
+   "en": "cheapest"
+  },
+  "order2": {
+   "slide": 2,
+   "en": "increasing"
+  },
+  "candidate2": {
+   "slide": 2,
+   "en": "candidate"
+  },
+  "cost2": {
+   "slide": 2,
+   "en": "cost"
+  },
+  "tie2": {
+   "slide": 2,
+   "en": "tie"
+  },
+  "blands3": {
+   "slide": 3,
+   "en": "B lands"
+  },
+  "clands3": {
+   "slide": 3,
+   "en": "C lands"
+  },
+  "which4": {
+   "slide": 4,
+   "en": "Which"
+  },
+  "slot5": {
+   "slide": 5,
+   "en": "slot"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@which4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "@order2",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@blands3",
+   "run": "mid"
+  },
+  {
+   "at": "@clands3",
+   "run": "abacus"
+  },
+  {
+   "at": "@which4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start+0.6",
+   "to": "@blands3"
+  },
+  {
+   "show": "highlight",
+   "from": "@blands3",
+   "to": "end",
+   "ids": [
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Lab 05 pushed right and paid 6 — Abacus asks: which **row** is cheapest?"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**Abacus**: try every row, min L1 cost wins"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 50,
+   "y": 22,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@order2",
+     "text": {
+      "en": "cells by **increasing original x** (ties by id)"
+     }
+    },
+    {
+     "at": "@candidate2",
+     "text": {
+      "en": "per row, candidate = first feasible of [**snapped x**, **0**]"
+     }
+    },
+    {
+     "at": "@cost2",
+     "text": {
+      "en": "cost = L1 move from the original spot"
+     }
+    },
+    {
+     "at": "@tie2",
+     "text": {
+      "en": "tie within 1e-12 → **smaller x**"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Trace, in order: **E, A, B, C, F**"
+   }
+  },
+  {
+   "from": "@blands3",
+   "to": "@clands3",
+   "x": 48,
+   "y": 26,
+   "type": "tag",
+   "text": {
+    "en": "B: all rows cost ##2## → tie → smaller x → **(4, 0)**"
+   }
+  },
+  {
+   "from": "@clands3",
+   "to": "slide:4",
+   "x": 48,
+   "y": 36,
+   "type": "tag",
+   "text": {
+    "en": "C: y2 cand x6 cost 2 vs y4 cand x4 cost 2 → **(4, 4)**"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**Which slot** for B?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**(4, 0)** — the tie-break takes the **smaller x**"
+   }
+  },
+  {
+   "from": "@which4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@which4+0.3",
+   "text": {
+    "en": "For cell B (original (4, 2), width 2) all three rows cost L1 = 2: y0 candidate x 4, y2 candidate x 6 (past A), y4 candidate x 4. Which slot does Abacus choose?",
+    "fr": "Pour la cellule B (origine (4, 2), largeur 2), les trois rangées coûtent L1 = 2 : y0 candidat x 4, y2 candidat x 6 (après A), y4 candidat x 4. Quelle place Abacus choisit-il ?"
+   },
+   "hint": {
+    "en": "Equal costs within 1e-12 are a tie — the rule picks one deterministically.",
+    "fr": "Des coûts égaux à 1e-12 près sont une égalité — la règle choisit de façon déterministe."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "(4, 0) — the smaller x wins the tie",
+      "fr": "(4, 0) — le plus petit x gagne l'égalité"
+     },
+     "reply": {
+      "en": "**Right** — a tie within 1e-12 goes to the smaller candidate x, so (4, 0), not (6, 2).",
+      "fr": "**Exact** — une égalité à 1e-12 près va au plus petit x candidat : (4, 0), pas (6, 2)."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "(6, 2) — the first row tried wins",
+      "fr": "(6, 2) — la première rangée essayée gagne"
+     },
+     "reply": {
+      "en": "The first row only wins a FULL tie; here the costs tie within 1e-12, so the smaller-x rule applies.",
+      "fr": "La première rangée ne gagne qu'une égalité totale ; ici les coûts sont à 1e-12 près : la règle du plus petit x s'applique."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "(4, 4) — the last row tried wins",
+      "fr": "(4, 4) — la dernière rangée essayée gagne"
+     },
+     "reply": {
+      "en": "No — rows are tried in order 0, 2, 4 and a tie goes to the smaller x, which is (4, 0).",
+      "fr": "Non — les rangées sont essayées dans l'ordre 0, 2, 4 et l'égalité va au plus petit x : (4, 0)."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Bridge"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "The algorithm"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Trace"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Tie-break"
+   }
+  }
+ ]
+}

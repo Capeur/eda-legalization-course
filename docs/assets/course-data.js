@@ -40,7 +40,7 @@ window.COURSE_DATA = {
    "tool": "greedy-snap",
    "concept": "Greedy snap float → nearest site / row bottom, per-cell snap cost, half-site tie rule; **snap ≠ legal**",
    "href": "labs/lab-04/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "05",
@@ -50,7 +50,7 @@ window.COURSE_DATA = {
    "tool": "overlap-removal",
    "concept": "In-row push-right / shift-until-no-overlap, left-to-right cursor pack keeping order (disp 6 / HPWL 32 on the seed)",
    "href": "labs/lab-05/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "06",
@@ -60,7 +60,7 @@ window.COURSE_DATA = {
    "tool": "abacus-row-pack",
    "concept": "Abacus: per-cell trial of every row, min L1 displacement, smaller-x tie-break, cluster compaction (disp 4 / HPWL 38, B(4,0), C(4,4); 4 is provably minimal)",
    "href": "labs/lab-06/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "07",

@@ -1,0 +1,813 @@
+{
+ "scene": "placement",
+ "pageTitle": {
+  "en": "Lab 04 · Part 2 — Snapped, still illegal"
+ },
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "title": {
+  "en": "Snap is not legal"
+ },
+ "lede": {
+  "en": "After the greedy snap, A and B share (4, 2) and C sits at (5, 2): three overlap pairs. Replay the snap prefix by prefix — overlaps form at 0, 0, 1, 3, 3, 3."
+ },
+ "placement": {
+  "run": "float",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 3.7,
+     "y": 1.2
+    },
+    "B": {
+     "x": 4.1,
+     "y": 1.4
+    },
+    "C": {
+     "x": 5.2,
+     "y": 2.3
+    },
+    "D": {
+     "x": 8.4,
+     "y": 3.8
+    },
+    "E": {
+     "x": 0.3,
+     "y": 4.6
+    },
+    "F": {
+     "x": 10.2,
+     "y": 0.4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "float": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 3.7,
+      "y": 1.2
+     },
+     "B": {
+      "x": 4.1,
+      "y": 1.4
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   },
+   "p1": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4.1,
+      "y": 1.4
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   },
+   "p2": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 5.2,
+      "y": 2.3
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   },
+   "p3": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 5,
+      "y": 2
+     },
+     "D": {
+      "x": 8.4,
+      "y": 3.8
+     },
+     "E": {
+      "x": 0.3,
+      "y": 4.6
+     },
+     "F": {
+      "x": 10.2,
+      "y": 0.4
+     }
+    }
+   },
+   "snapped": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 5,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 36
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 5,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   }
+  ]
+ },
+ "anchors": {
+  "legal1": {
+   "slide": 1,
+   "en": "legal"
+  },
+  "lands2": {
+   "slide": 2,
+   "en": "lands"
+  },
+  "pairs2": {
+   "slide": 2,
+   "en": "pairs"
+  },
+  "wire2": {
+   "slide": 2,
+   "en": "wirelength"
+  },
+  "replay3": {
+   "slide": 3,
+   "en": "Replay"
+  },
+  "snapA3": {
+   "slide": 3,
+   "en": "Snapping A"
+  },
+  "snapB3": {
+   "slide": 3,
+   "en": "Snapping B"
+  },
+  "snapC3": {
+   "slide": 3,
+   "en": "Snapping C"
+  },
+  "rest3": {
+   "slide": 3,
+   "en": "remaining"
+  },
+  "pairs4": {
+   "slide": 4,
+   "en": "pairs"
+  },
+  "three5": {
+   "slide": 5,
+   "en": "Three"
+  },
+  "lab5": {
+   "slide": 5,
+   "en": "Lab 05"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@pairs4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "float",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "timeline": [
+  {
+   "at": "@lands2",
+   "run": "snapped",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@replay3",
+   "run": "float",
+   "dim": 0.12
+  },
+  {
+   "at": "@snapA3",
+   "run": "p1"
+  },
+  {
+   "at": "@snapB3",
+   "run": "p2"
+  },
+  {
+   "at": "@snapC3",
+   "run": "p3"
+  },
+  {
+   "at": "@rest3",
+   "run": "snapped"
+  },
+  {
+   "at": "@pairs4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "nets",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "@lands2",
+   "to": "@replay3"
+  },
+  {
+   "show": "piles",
+   "from": "@snapB3",
+   "to": "slide:5"
+  },
+  {
+   "show": "highlight",
+   "from": "@lands2",
+   "to": "@replay3",
+   "ids": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Did snapping **legalize** the float starter?"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "A and B land on **(4, 2)** — **three** overlap pairs"
+   }
+  },
+  {
+   "from": "@pairs2",
+   "to": "slide:3",
+   "x": 50,
+   "y": 24,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@pairs2",
+     "text": {
+      "en": "A–B"
+     }
+    },
+    {
+     "at": "@pairs2",
+     "text": {
+      "en": "A–C"
+     }
+    },
+    {
+     "at": "@pairs2",
+     "text": {
+      "en": "B–C"
+     }
+    }
+   ]
+  },
+  {
+   "from": "@wire2",
+   "to": "slide:3",
+   "x": 46,
+   "y": 58,
+   "type": "stamp",
+   "text": {
+    "en": "illegal ×3"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Replay the snap **one cell at a time**"
+   }
+  },
+  {
+   "from": "@replay3",
+   "to": "@snapA3",
+   "x": 50,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "overlaps: **##0##**"
+   }
+  },
+  {
+   "from": "@snapA3",
+   "to": "@snapB3",
+   "x": 50,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "A snapped → overlaps: **##0##**"
+   }
+  },
+  {
+   "from": "@snapB3",
+   "to": "@snapC3",
+   "x": 50,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "B on top of A → **##1##**"
+   }
+  },
+  {
+   "from": "@snapC3",
+   "to": "@rest3",
+   "x": 50,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "C next → **##3##** pairs"
+   }
+  },
+  {
+   "from": "@rest3",
+   "to": "slide:4",
+   "x": 50,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "D, E, F → still **##3##**"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "How many overlap pairs after all six?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**Three** — snap ≠ legal"
+   }
+  },
+  {
+   "from": "@lab5",
+   "to": "end",
+   "x": 46,
+   "y": 72,
+   "type": "tag",
+   "text": {
+    "en": "**Lab 05** removes overlaps inside each row"
+   }
+  },
+  {
+   "from": "@pairs4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@pairs4+0.3",
+   "text": {
+    "en": "After all six cells of the float starter are greedily snapped, how many overlap pairs does the legality report list?",
+    "fr": "Après l'alignement glouton des six cellules du départ flottant, combien de paires de chevauchement le rapport liste-t-il ?"
+   },
+   "hint": {
+    "en": "Watch the prefix replay: 0, 0, 1, then …",
+    "fr": "Suivez la relecture préfixe : 0, 0, 1, puis …"
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Zero — snapping fixed everything",
+      "fr": "Zéro — l'alignement a tout réparé"
+     },
+     "reply": {
+      "en": "No — A and B share (4, 2), and C at (5, 2) overlaps both.",
+      "fr": "Non — A et B partagent (4, 2), et C en (5, 2) chevauche les deux."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "One pair",
+      "fr": "Une paire"
+     },
+     "reply": {
+      "en": "One appears after B lands on A — but C adds two more pairs.",
+      "fr": "Une apparaît quand B atterrit sur A — mais C en ajoute deux autres."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Three pairs",
+      "fr": "Trois paires"
+     },
+     "reply": {
+      "en": "**Right** — A–B, A–C, B–C: the prefix replay reads 0, 0, 1, 3, 3, 3.",
+      "fr": "**Exact** — A–B, A–C, B–C : la relecture préfixe lit 0, 0, 1, 3, 3, 3."
+     },
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Still illegal?"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Three pairs"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Prefix replay"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "05",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — Apply overlap removal + push-right animation (cursor shelf-pack)",
+  "bridge": "After Lab 04's snap, A/B/C still sit on top of each other — Lab 05 pushes them apart along the row with a left-to-right cursor pack (golden: A(4,2), B(6,2), C(8,2); disp 6, HPWL 32).",
+  "handoff": "Push-right never changes rows and costs displacement 6 — Lab 06's Abacus tries every row and gets 4."
+}
