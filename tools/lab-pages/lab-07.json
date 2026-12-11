@@ -1,0 +1,7 @@
+{
+  "id": "07",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — Apply Tetris + assign-then-pack animation (row assignment highlighted first, then the original-x slot fill)",
+  "bridge": "Abacus moves cells across rows to win displacement — Tetris never does: it assigns the nearest row, then fills slots in original-x order (placement order), and never changes a row afterwards. On the seed that is disp 6 / HPWL 32.",
+  "handoff": "All packers so far treat the chip as empty — Lab 08 locks a fixed macro into the floor and legalizes around it."
+}

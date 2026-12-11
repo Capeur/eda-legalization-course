@@ -70,7 +70,7 @@ window.COURSE_DATA = {
    "tool": "tetris-row-pack",
    "concept": "Tetris: nearest-row assignment first, then left-to-right slot fill in original-x order, no cross-row moves after assignment (disp 6 / HPWL 32)",
    "href": "labs/lab-07/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "08",
@@ -80,7 +80,7 @@ window.COURSE_DATA = {
    "tool": "fixed-macros",
    "concept": "Fixed macro obstacles locked at (x, y) (D at (8,4)): forbidden zone, FIXED rule, failed search ≠ infeasible",
    "href": "labs/lab-08/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "09",
@@ -90,7 +90,7 @@ window.COURSE_DATA = {
    "tool": "displacement-hpwl",
    "concept": "L1 displacement (lower-left) vs HPWL on centers, before/after; cost = HPWL + λ·disp and the λ flip (38/42 at λ=1 → 58/62 at λ=5); reference packing (HPWL 50 / disp 14)",
    "href": "labs/lab-09/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "10",

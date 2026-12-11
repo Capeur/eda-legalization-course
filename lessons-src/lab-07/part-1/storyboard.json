@@ -1,0 +1,651 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "pageTitle": {
+  "en": "Lab 07 · Part 1 — Nearest row first, then pack"
+ },
+ "title": {
+  "en": "Tetris assigns the row, then packs"
+ },
+ "lede": {
+  "en": "Two phases: nearest-row assignment (frozen), then a left-to-right slot fill in original-x order — on the starter: A(4,2), B(6,2), C(8,2), disp 6, HPWL 32."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "stepB": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "packed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   }
+  ]
+ },
+ "anchors": {
+  "frozen1": {
+   "slide": 1,
+   "en": "frozen"
+  },
+  "phases2": {
+   "slide": 2,
+   "en": "phases"
+  },
+  "original2": {
+   "slide": 2,
+   "en": "original"
+  },
+  "trace3": {
+   "slide": 3,
+   "en": "slot"
+  },
+  "fill3": {
+   "slide": 3,
+   "en": "fill"
+  },
+  "lands3": {
+   "slide": 3,
+   "en": "lands"
+  },
+  "save4": {
+   "slide": 4,
+   "en": "save"
+  },
+  "refuses5": {
+   "slide": 5,
+   "en": "refuses"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@save4",
+   "sec": 2.2
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@phases2",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@fill3",
+   "run": "stepB"
+  },
+  {
+   "at": "@lands3",
+   "run": "packed"
+  },
+  {
+   "at": "@save4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "@phases2"
+  },
+  {
+   "show": "highlight",
+   "from": "@trace3",
+   "to": "end",
+   "ids": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Abacus moved cells across rows — **Tetris never does**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**Two phases**: nearest row (frozen), then original-x slot fill"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 50,
+   "y": 48,
+   "type": "tag",
+   "text": {
+    "en": "phase 1: **nearest row**, tie → lower row"
+   },
+   "at": "@phases2"
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 50,
+   "y": 58,
+   "type": "tag",
+   "text": {
+    "en": "phase 2: slots left→right in **original x** (tie → id)"
+   },
+   "at": "@original2"
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Trace: A,B,C → row **y=2**; slots A ##4## B ##6## C ##8## — disp ##6##, HPWL ##32##"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@save4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**Can it still change a row** to save displacement?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**No** — rows stay frozen"
+   }
+  },
+  {
+   "from": "@save4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@save4+0.3",
+   "text": {
+    "en": "The nearest-row assignment is done and Tetris is filling row y=2. Can it still move a cell to another row to save displacement?",
+    "fr": "L'assignation à la rangée la plus proche est faite et Tetris remplit la rangée y=2. Peut-il encore déplacer une cellule vers une autre rangée pour économiser du déplacement ?"
+   },
+   "hint": {
+    "en": "Phase two only fills slots — think about what \"frozen\" means.",
+    "fr": "La phase deux ne fait que remplir les places — pensez à ce que signifie « gelée »."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "No — the assignment is frozen",
+      "fr": "Non — l'assignation est gelée"
+     },
+     "reply": {
+      "en": "**Right** — after the assignment no cross-row move happens; only the slot fill runs.",
+      "fr": "**Exact** — après l'assignation, aucun changement de rangée ; seules les places se remplissent."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "Yes — if another row is cheaper",
+      "fr": "Oui — si une autre rangée est moins chère"
+     },
+     "reply": {
+      "en": "That is Abacus's move (Lab 06); Tetris refuses it by design.",
+      "fr": "C'est le mouvement d'Abacus (Lab 06) ; Tetris le refuse par construction."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Yes — but only once per cell",
+      "fr": "Oui — mais une seule fois par cellule"
+     },
+     "reply": {
+      "en": "No: once assigned, a row never changes in Tetris.",
+      "fr": "Non : une fois assignée, une rangée ne change jamais dans Tetris."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Only the fixed macro may stay put",
+      "fr": "Seule la macro fixe peut rester en place"
+     },
+     "reply": {
+      "en": "D is fixed, but the question is about the movable cells' rows.",
+      "fr": "D est fixe, mais la question porte sur les rangées des cellules mobiles."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Bridge"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Two phases"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Trace"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Frozen"
+   }
+  }
+ ]
+}

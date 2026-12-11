@@ -1,0 +1,744 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "pageTitle": {
+  "en": "Lab 09 · Part 1 — Two prices: displacement vs HPWL"
+ },
+ "title": {
+  "en": "Measure legal placements two ways"
+ },
+ "lede": {
+  "en": "L1 displacement on lower-left corners vs HPWL on cell centers. Starter (illegal): HPWL 32, disp 0. Tetris: 32/6. Abacus: 38/4. Reference: 50/14, max single move 6. Only legal layouts enter the comparison."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "tetris": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "abacus": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "reference": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 50
+   }
+  ]
+ },
+ "anchors": {
+  "meas1": {
+   "slide": 1,
+   "en": "measures"
+  },
+  "centers2": {
+   "slide": 2,
+   "en": "centers"
+  },
+  "tetris3": {
+   "slide": 3,
+   "en": "Tetris"
+  },
+  "abacus3": {
+   "slide": 3,
+   "en": "Abacus"
+  },
+  "prices3": {
+   "slide": 3,
+   "en": "prices"
+  },
+  "largest4": {
+   "slide": 4,
+   "en": "largest"
+  },
+  "views5": {
+   "slide": 5,
+   "en": "views"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@largest4",
+   "sec": 2.2
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@centers2",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@tetris3",
+   "run": "tetris"
+  },
+  {
+   "at": "@abacus3",
+   "run": "abacus"
+  },
+  {
+   "at": "@largest4+0.3",
+   "run": "reference",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "@centers2"
+  },
+  {
+   "show": "highlight",
+   "from": "@largest4",
+   "to": "end",
+   "ids": [
+    "A"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Legal is not good — Lab 09 **measures** two ways"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**displacement** = L1 on lower-left corners · **HPWL** = wirelength on cell **centers**"
+   }
+  },
+  {
+   "from": "@centers2",
+   "to": "slide:3",
+   "x": 37,
+   "y": 42,
+   "type": "compare",
+   "rows": [
+    {
+     "tone": "bad",
+     "label": {
+      "en": "displacement"
+     },
+     "value": {
+      "en": "L1 move"
+     },
+     "note": {
+      "en": "lower-left corners, from the GP spot"
+     }
+    },
+    {
+     "tone": "good",
+     "label": {
+      "en": "HPWL"
+     },
+     "value": {
+      "en": "net boxes"
+     },
+     "note": {
+      "en": "cell centers; illegal layouts never win"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "before: starter HPWL ##32## disp 0 ILLEGAL · Tetris ##32##/##6## · Abacus ##38##/##4## — different **prices**"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@largest4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Reference A(0,0) B(2,0) C(0,2): HPWL **50**, total disp 14 — **largest single move?**"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**6** — A moves (4,2)→(0,0). Sum vs max; λ in part 2"
+   }
+  },
+  {
+   "from": "@largest4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@largest4+0.3",
+   "text": {
+    "en": "The hand reference places A(0,0), B(2,0), C(0,2), D(8,4), E(0,4), F(10,0). From the overlap starter (A,B,C at (4,2)) the total displacement is 14 over 6 cells. What is the largest single-cell L1 move?",
+    "fr": "La référence place A(0,0), B(2,0), C(0,2), D(8,4), E(0,4), F(10,0). Depuis le départ à chevauchement (A,B,C en (4,2)), le déplacement total est 14 sur 6 cellules. Quel est le plus grand déplacement d'une seule cellule (L1) ?"
+   },
+   "hint": {
+    "en": "Compute each cell's |dx|+|dy| from (4,2) / (8,4) / (0,4) / (10,0).",
+    "fr": "Calculez |dx|+|dy| de chaque cellule depuis (4,2) / (8,4) / (0,4) / (10,0)."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "6 — A moves (4,2) → (0,0)",
+      "fr": "6 — A se déplace (4,2) → (0,0)"
+     },
+     "reply": {
+      "en": "**Right** — A: 4+2=6; B: 2+2=4; C: 4+0=4; D,E,F: 0. Sum 14, max 6.",
+      "fr": "**Exact** — A : 4+2=6 ; B : 2+2=4 ; C : 4+0=4 ; D,E,F : 0. Somme 14, max 6."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "14 — one cell did everything",
+      "fr": "14 — une cellule a tout bougé"
+     },
+     "reply": {
+      "en": "No — 14 is the SUM over all cells, not one move.",
+      "fr": "Non — 14 est la SOMME sur toutes les cellules, pas un seul mouvement."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "4",
+      "fr": "4"
+     },
+     "reply": {
+      "en": "No — 4 is B's and C's move; A's is larger.",
+      "fr": "Non — 4 est le mouvement de B et de C ; celui de A est plus grand."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "2",
+      "fr": "2"
+     },
+     "reply": {
+      "en": "No — 2 is Abacus's max move, not the reference's.",
+      "fr": "Non — 2 est le max d'Abacus, pas celui de la référence."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Bridge"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Two metrics"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Before/after"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Sum vs max"
+   }
+  }
+ ]
+}

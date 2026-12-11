@@ -1,0 +1,7 @@
+{
+  "id": "08",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — hatched locked-macro forbidden zone + FIXED-rule toggle (instances: tiny_legal, macro_block, macro_jam)",
+  "bridge": "Real chips have macros bolted down — Lab 08 fixes D at (8, 4), turning [8, 10) x [4, 6) into a forbidden zone, and legalizes the movable cells around blocked intervals. A failed search is not infeasibility.",
+  "handoff": "Every legalizer so far minimizes displacement only — Lab 09 adds wirelength and the λ trade-off between them."
+}

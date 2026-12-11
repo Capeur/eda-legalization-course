@@ -1,0 +1,698 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "pageTitle": {
+  "en": "Lab 09 · Part 2 — cost = HPWL + λ·disp, the λ flip"
+ },
+ "title": {
+  "en": "Weigh displacement against wirelength"
+ },
+ "lede": {
+  "en": "cost = HPWL + λ·disp. λ=1 → Tetris 38 < Abacus 42; λ=3 → tie 50; λ=5 → Abacus 58 < Tetris 62. The reference costs 64 at λ=1. One toy instance is an anecdote — Lab 10 compares pipelines."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "tetris": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "abacus": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "reference": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 50
+   }
+  ]
+ },
+ "anchors": {
+  "weight1": {
+   "slide": 1,
+   "en": "weight"
+  },
+  "wins2": {
+   "slide": 2,
+   "en": "Tetris wins"
+  },
+  "abacuswins2": {
+   "slide": 2,
+   "en": "Abacus wins"
+  },
+  "tie2": {
+   "slide": 2,
+   "en": "tie"
+  },
+  "worse3": {
+   "slide": 3,
+   "en": "worse"
+  },
+  "flip4": {
+   "slide": 4,
+   "en": "flip"
+  },
+  "cross5": {
+   "slide": 5,
+   "en": "cross"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@flip4",
+   "sec": 2.2
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@weight1",
+   "run": "tetris",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@abacuswins2",
+   "run": "abacus"
+  },
+  {
+   "at": "@worse3",
+   "run": "reference"
+  },
+  {
+   "at": "@flip4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "**cost = HPWL + λ·disp** — λ is your **weight** on moving cells"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "λ=1: Tetris ##38## < Abacus ##42## · λ=5: Tetris ##62## > Abacus ##58## · λ=3: **tie** ##50##"
+   }
+  },
+  {
+   "from": "@worse3",
+   "to": "slide:4",
+   "x": 42,
+   "y": 52,
+   "type": "tag",
+   "text": {
+    "en": "reference: HPWL 50 + λ·14 = ##64## at λ=1 — legal but **worse** than both packers"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@flip4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Tetris 32+6λ vs Abacus 38+4λ — at which λ does the winner **flip**?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 80,
+   "type": "headline",
+   "text": {
+    "en": "Costs **cross** at λ=3 — Lab 10 next"
+   }
+  },
+  {
+   "from": "@flip4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@flip4+0.3",
+   "text": {
+    "en": "Tetris: HPWL 32, disp 6 → cost 32 + 6λ. Abacus: HPWL 38, disp 4 → cost 38 + 4λ. At which λ does the winner flip?",
+    "fr": "Tetris : HPWL 32, déplacement 6 → coût 32 + 6λ. Abacus : HPWL 38, déplacement 4 → coût 38 + 4λ. À quel λ le gagnant change-t-il ?"
+   },
+   "hint": {
+    "en": "Set 32 + 6λ = 38 + 4λ and solve.",
+    "fr": "Égalez 32 + 6λ = 38 + 4λ et résolvez."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Above λ = 3",
+      "fr": "Au-delà de λ = 3"
+     },
+     "reply": {
+      "en": "**Right** — 32+6λ = 38+4λ at λ=3: below it Tetris is cheaper, above it Abacus is.",
+      "fr": "**Exact** — 32+6λ = 38+4λ à λ=3 : en dessous Tetris est moins cher, au-dessus c'est Abacus."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "Above λ = 1",
+      "fr": "Au-delà de λ = 1"
+     },
+     "reply": {
+      "en": "No — at λ=1 Tetris still wins (38 < 42); the cross is later.",
+      "fr": "Non — à λ=1 Tetris gagne encore (38 < 42) ; la croisée est plus tard."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Above λ = 5",
+      "fr": "Au-delà de λ = 5"
+     },
+     "reply": {
+      "en": "No — by λ=5 Abacus already wins (58 < 62); the cross is earlier.",
+      "fr": "Non — à λ=5 Abacus gagne déjà (58 < 62) ; la croisée est plus tôt."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Never — Tetris always wins",
+      "fr": "Jamais — Tetris gagne toujours"
+     },
+     "reply": {
+      "en": "No — at λ=5 the costs are 62 vs 58: Abacus wins.",
+      "fr": "Non — à λ=5 les coûts sont 62 contre 58 : Abacus gagne."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Cost"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "The flip"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Reference"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

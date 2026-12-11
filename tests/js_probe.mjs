@@ -15,6 +15,7 @@ function runInstance(inst, starterName, starter) {
   const report = C.legalityReport(inst, starter);
   const snap = C.greedySnap(inst, starter);
   const overlap = C.overlapRemove(inst, starter);
+  const tetris = C.tetrisPack(inst, starter);
   const abacus = C.abacusLite(inst, starter);
   const metrics = (pos) => ({
     positions: asXY(pos),
@@ -29,6 +30,7 @@ function runInstance(inst, starterName, starter) {
     report,
     snap: metrics(snap),
     overlap: metrics(overlap),
+    tetris: metrics(tetris),
     abacus: metrics(abacus),
     ruleChecks: C.ruleChecks(inst, starter),
   };

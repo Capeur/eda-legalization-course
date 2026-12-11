@@ -36,6 +36,8 @@ GOLDENS = {
     "snapFloat": {"legal": False, "overlaps": 3, "disp": 4.4, "dispMovable": 3.8},
     "overlapRemove": {"positions": {"A": [4, 2], "B": [6, 2], "C": [8, 2], "D": [8, 4], "E": [0, 4], "F": [10, 0]},
                       "legal": True, "disp": 6, "hpwl": 32, "costL1": 38, "costL5": 62},
+    "tetris": {"positions": {"A": [4, 2], "B": [6, 2], "C": [8, 2], "D": [8, 4], "E": [0, 4], "F": [10, 0]},
+               "legal": True, "disp": 6, "hpwl": 32, "costL1": 38, "costL5": 62},
     "abacus": {"positions": {"A": [4, 2], "B": [4, 0], "C": [4, 4], "D": [8, 4], "E": [0, 4], "F": [10, 0]},
                "legal": True, "disp": 4, "hpwl": 38, "costL1": 42, "costL5": 58},
     "reference": {"legal": True, "hpwl": 50, "dispFromOverlap": 14},
@@ -262,6 +264,53 @@ def overlap_remove(inst: Mapping, positions: Mapping[str, Mapping]) -> Placement
         for cid in sorted_ids:
             w = cell_width(inst, cid)
             x = max(cursor, snap_x(inst, float(snapped[cid]["x"]), w))
+            moved = True
+            while moved:
+                moved = False
+                for b0, b1 in blocked:
+                    if intervals_overlap(x, x + w, b0, b1):
+                        x = b1
+                        moved = True
+            if x + w > W:
+                x = float(max(0, W - w))  # overflow clamp: stays illegal
+            out[cid] = {"x": x, "y": row_y}
+            cursor = x + w
+            blocked = sorted(blocked + [(x, x + w)])
+    return out
+
+
+def tetris_pack(inst: Mapping, positions: Mapping[str, Mapping]) -> Placement:
+    """Tetris-style packing (Lab 07): NEAREST-ROW ASSIGNMENT FIRST, frozen after — no cross-row
+    moves. Then per row a left-to-right slot fill in ORIGINAL-x order (ties by id = placement
+    order, NOT snapped-x order like overlap_remove). Slot start = max(cursor, snap(original x));
+    push past blocked intervals; overflow clamps to W-w and STAYS illegal.
+    On the tiny_legal overlap starter: A(4,2), B(6,2), C(8,2) — disp 6, HPWL 32."""
+    fixed = inst.get("fixed") or {}
+    chip = inst["chip"]
+    W = float(chip["W"])
+    rows = [float(r) for r in chip["rows"]]
+    out = clone_positions(positions)
+    for fid, fp in fixed.items():
+        out[fid] = {"x": float(fp["x"]), "y": float(fp["y"])}
+    by_row: List[List[str]] = [[] for _ in rows]
+    for cid, p in positions.items():
+        if cid in fixed:
+            continue
+        ry = nearest_row(float(p["y"]), rows)
+        by_row[rows.index(ry)].append(cid)
+    for ri, row_y in enumerate(rows):
+        ids = by_row[ri]
+        if not ids:
+            continue
+        blocked: List[Tuple[float, float]] = sorted(
+            (float(fp["x"]), float(fp["x"]) + cell_width(inst, fid))
+            for fid, fp in fixed.items() if abs(float(fp["y"]) - row_y) <= EPS
+        )
+        cursor = 0.0
+        sorted_ids = sorted(ids, key=lambda c: (float(positions[c]["x"]), c))
+        for cid in sorted_ids:
+            w = cell_width(inst, cid)
+            x = max(cursor, snap_x(inst, float(positions[cid]["x"]), w))
             moved = True
             while moved:
                 moved = False

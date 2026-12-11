@@ -53,8 +53,11 @@ python3 tests/test_batch1.py          # batch-1 e2e (labs 01-03): nav, auto-load
 python3 tests/test_batch2.py          # batch-2 e2e (labs 04-06): same + snap stepper 0,0,1,3,3,3,
                                       # push-right golden A(4,2)B(6,2)C(8,2) disp 6 / HPWL 32,
                                       # Abacus disp 4 / HPWL 38 / B(4,0) C(4,4) + step-trace, no lambda slider
+python3 tests/test_batch3.py          # batch-3 e2e (labs 07-09): same + Tetris assign-then-pack golden disp 6 /
+                                      # HPWL 32, macro_jam failed-search (M clamped to 9, illegal) + FIXED toggle,
+                                      # λ slider 0-10 (quick 1/5) winner flip tetris->tie@3->abacus, before/after metrics
 SK=~/.vibe/skills/lesson-animator
-python3 $SK/scripts/check_lesson.py docs/labs/lab-0{1,2,3,4,5,6}/lessons/part-*/index.html --sheets build/check --no-perf   # 0 errors, 0 warnings
+python3 $SK/scripts/check_lesson.py docs/labs/lab-0{1,2,3,4,5,6,7,8,9}/lessons/part-*/index.html --sheets build/check --no-perf   # 0 errors, 0 warnings
 ```
 
 ## Conventions for lab pages (built in later steps)

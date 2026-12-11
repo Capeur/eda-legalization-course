@@ -1,0 +1,7 @@
+{
+  "id": "09",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — λ trade-off slider (0–10, quick λ=1 / λ=5) with live winner badge + before/after metrics panel",
+  "bridge": "Lab 08 made placements legal around macros — but legal is not good. Lab 09 measures the result two ways — L1 displacement on lower-lefts vs HPWL on centers — and weighs them with cost = HPWL + λ·disp (λ=1: Tetris 38 beats Abacus 42; λ=5: Abacus 58 beats Tetris 62; reference packing HPWL 50 / disp 14).",
+  "handoff": "One toy instance is an anecdote — Lab 10 contrasts the whole global vs detailed pipelines, and Lab 11 benchmarks them."
+}

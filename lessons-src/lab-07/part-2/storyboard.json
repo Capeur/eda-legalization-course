@@ -1,0 +1,576 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "pageTitle": {
+  "en": "Lab 07 · Part 2 — Same cells as push-right, different mechanism"
+ },
+ "title": {
+  "en": "Frozen rows, placement-order slots"
+ },
+ "lede": {
+  "en": "Tetris and Lab 05's push-right land on the same cells here (A 4, B 6, C 8, HPWL 32) — Tetris froze the rows first and packed in original-x order; push-right packed what the snap produced. Next: a macro bolted to the floor."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "packed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   }
+  ]
+ },
+ "anchors": {
+  "orig1": {
+   "slide": 1,
+   "en": "original"
+  },
+  "mech2": {
+   "slide": 2,
+   "en": "mechanism"
+  },
+  "block3": {
+   "slide": 3,
+   "en": "blocking"
+  },
+  "tie4": {
+   "slide": 4,
+   "en": "tie"
+  },
+  "bolts5": {
+   "slide": 5,
+   "en": "bolts"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@tie4",
+   "sec": 2.2
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@orig1",
+   "run": "packed",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@tie4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "highlight",
+   "from": "@orig1",
+   "to": "slide:4",
+   "ids": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Recap: nearest row assigned, slots filled in original-x order — A##4## B##6## C##8##, HPWL ##32##"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Same cells as push-right here — the **mechanism** differs: rows frozen first, placement order"
+   }
+  },
+  {
+   "from": "@block3",
+   "to": "slide:4",
+   "x": 46,
+   "y": 30,
+   "type": "tag",
+   "text": {
+    "en": "E stays y=4, F y=0 — fixed D still blocks [8,10) on the top row"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@tie4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "A, B, C all have original x = 4 — **which rule** breaks the tie?"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "**Id tie-break**: A, B, C"
+   }
+  },
+  {
+   "from": "@tie4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@tie4+0.3",
+   "text": {
+    "en": "A, B and C all have original x = 4 on row y=2. The slot fill runs in original-x order — which cell takes the first slot?",
+    "fr": "A, B et C ont tous x original = 4 sur la rangée y=2. Le remplissage se fait dans l'ordre des x originaux — quelle cellule prend la première place ?"
+   },
+   "hint": {
+    "en": "Original x ties exactly; the stated tie-break decides.",
+    "fr": "Les x originaux sont exactement égaux ; c'est la règle d'égalité qui tranche."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "A — the tie goes to the cell id",
+      "fr": "A — l'égalité va à l'identifiant de cellule"
+     },
+     "reply": {
+      "en": "**Right** — equal original x breaks by id: A, then B, then C.",
+      "fr": "**Exact** — à x original égal, l'ordre des id donne A, puis B, puis C."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "C — the last cell wins",
+      "fr": "C — la dernière cellule gagne"
+     },
+     "reply": {
+      "en": "No — id order is alphabetical here, so A comes first.",
+      "fr": "Non — l'ordre des id est alphabétique ici, donc A passe d'abord."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "B — the middle id",
+      "fr": "B — l'id du milieu"
+     },
+     "reply": {
+      "en": "No — A sorts before B.",
+      "fr": "Non — A se trie avant B."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "Any of them — the order does not matter",
+      "fr": "N'importe laquelle — l'ordre ne compte pas"
+     },
+     "reply": {
+      "en": "It matters: the first cell keeps x=4, the others shift right.",
+      "fr": "Si : la première garde x=4, les autres sont décalées à droite."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Recap"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Mechanism"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Frozen rows"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

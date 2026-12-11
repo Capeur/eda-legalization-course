@@ -34,6 +34,7 @@ def run_instance(inst, starter):
     report = P.legality_report(inst, starter)
     snap = P.greedy_snap(inst, starter)
     overlap = P.overlap_remove(inst, starter)
+    tetris = P.tetris_pack(inst, starter)
     abacus = P.abacus_lite(inst, starter)
 
     def metrics(pos):
@@ -48,7 +49,7 @@ def run_instance(inst, starter):
         }
 
     return {"report": report, "snap": metrics(snap), "overlap": metrics(overlap),
-            "abacus": metrics(abacus), "ruleChecks": P.rule_checks(inst, starter)}
+            "tetris": metrics(tetris), "abacus": metrics(abacus), "ruleChecks": P.rule_checks(inst, starter)}
 
 
 def python_probe():
@@ -134,6 +135,13 @@ def golden_checks(js):
     for key, got in [("disp", ov["disp"]), ("hpwl", ov["hpwl"]), ("costL1", ov["costL1"]), ("costL5", ov["costL5"])]:
         if abs(got - g2[key]) > TOL:
             fails.append(f"overlap_remove {key}: {got} != golden {g2[key]}")
+    te = runs["tetris"]
+    g2t = P.GOLDENS["tetris"]
+    if te["positions"] != {k: [float(v[0]), float(v[1])] for k, v in g2t["positions"].items()}:
+        fails.append(f"tetris positions {te['positions']} != golden {g2t['positions']}")
+    for key, got in [("disp", te["disp"]), ("hpwl", te["hpwl"]), ("costL1", te["costL1"]), ("costL5", te["costL5"])]:
+        if abs(got - g2t[key]) > TOL:
+            fails.append(f"tetris {key}: {got} != golden {g2t[key]}")
     sf = js["runs"]["tiny_legal"]["float"]["snap"]
     g3 = P.GOLDENS["snapFloat"]
     if sf["report"]["legal"] != g3["legal"] or sf["report"]["overlaps"] != g3["overlaps"]:

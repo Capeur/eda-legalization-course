@@ -1,0 +1,586 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "pageTitle": {
+  "en": "Lab 08 · Part 2 — A failed search is not infeasibility"
+ },
+ "title": {
+  "en": "Push right into the wall, then fail"
+ },
+ "lede": {
+  "en": "M (w3) at (6,4) vs locked D [8,10): the row pack pushes M to x=10 — out of the 12-wide chip; the clamp to x=9 still overlaps D. A failed search is not infeasibility: the reference M(5,4) edge-touches D legally (disp 1)."
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "M",
+    "A",
+    "B",
+    "D"
+   ],
+   "nets": [
+    [
+     "M",
+     "A"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "M",
+     "D"
+    ]
+   ],
+   "start": {
+    "M": {
+     "x": 6,
+     "y": 4
+    },
+    "A": {
+     "x": 0,
+     "y": 0
+    },
+    "B": {
+     "x": 2,
+     "y": 0
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 6,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   },
+   "jammed": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 9,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   },
+   "legal": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 5,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "M": [
+    3,
+    2
+   ],
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 14
+   },
+   {
+    "positions": {
+     "M": {
+      "x": 9,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    },
+    "hpwl": 16
+   },
+   {
+    "positions": {
+     "M": {
+      "x": 5,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    },
+    "hpwl": 14
+   }
+  ]
+ },
+ "anchors": {
+  "against1": {
+   "slide": 1,
+   "en": "against"
+  },
+  "fail2": {
+   "slide": 2,
+   "en": "failed"
+  },
+  "clamp2": {
+   "slide": 2,
+   "en": "clamp"
+  },
+  "misses3": {
+   "slide": 3,
+   "en": "detailed"
+  },
+  "length4": {
+   "slide": 4,
+   "en": "length"
+  },
+  "wirelength5": {
+   "slide": 5,
+   "en": "wirelength"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@length4",
+   "sec": 2.2
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@fail2",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@clamp2",
+   "run": "jammed"
+  },
+  {
+   "at": "@misses3",
+   "run": "legal"
+  },
+  {
+   "at": "@length4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ],
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "@fail2"
+  },
+  {
+   "show": "highlight",
+   "from": "@fail2",
+   "to": "end",
+   "ids": [
+    "M"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "macro_jam: M (w3) at (6,4) sits **against** locked D(8,4); top row blocked on [8,10)"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Push past D → x=10 leaves the chip; **clamp** x=9 overlaps D — **failed**"
+   }
+  },
+  {
+   "from": "@fail2",
+   "to": "slide:3",
+   "x": 44,
+   "y": 52,
+   "type": "tag",
+   "text": {
+    "en": "a **failed search is NOT infeasibility** — another row may still fit"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "The candidate push-right **misses**: M(5,4) covers [5,8) — edge-touch at x=8 is legal, disp ##1##"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@length4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "M (w3) at (6,4) vs D [8,10) on row 4 — **shared interior length?**"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 2,
+   "type": "headline",
+   "text": {
+    "en": "Shared [8,9): length **1** — Lab 09 adds wirelength"
+   }
+  },
+  {
+   "from": "@length4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  }
+ ],
+ "questions": [
+  {
+   "at": "@length4+0.3",
+   "text": {
+    "en": "M (width 3) is placed at (6, 4) on the same row as the locked D covering [8, 10). What is the length of their shared interior?",
+    "fr": "M (largeur 3) est placée en (6, 4) sur la même rangée que la D verrouillée couvrant [8, 10). Quelle est la longueur de leur intérieur commun ?"
+   },
+   "hint": {
+    "en": "Half-open intervals: [6,9) vs [8,10) — count the overlap.",
+    "fr": "Intervalles semi-ouverts : [6,9) vs [8,10) — comptez le chevauchement."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "1 — the interval [8, 9)",
+      "fr": "1 — l'intervalle [8, 9)"
+     },
+     "reply": {
+      "en": "**Right** — [6,9) ∩ [8,10) = [8,9), length 1, so the overlap rule fires.",
+      "fr": "**Exact** — [6,9) ∩ [8,10) = [8,9), longueur 1 : la règle de chevauchement se déclenche."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "0 — they only touch",
+      "fr": "0 — elles se touchent seulement"
+     },
+     "reply": {
+      "en": "No — they share [8,9); edge touch would be M at x=5, covering [5,8).",
+      "fr": "Non — elles partagent [8,9) ; un simple contact serait M en x=5, couvrant [5,8)."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "2",
+      "fr": "2"
+     },
+     "reply": {
+      "en": "No — [6,9) and [8,10) overlap only on [8,9).",
+      "fr": "Non — [6,9) et [8,10) ne se chevauchent que sur [8,9)."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "3 — M's whole width",
+      "fr": "3 — toute la largeur de M"
+     },
+     "reply": {
+      "en": "No — D starts at x=8, inside M's [6,9).",
+      "fr": "Non — D commence à x=8, à l'intérieur de [6,9)."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "The jam"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Failed search"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Legal candidate"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Handoff"
+   }
+  }
+ ]
+}

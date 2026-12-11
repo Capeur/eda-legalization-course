@@ -99,6 +99,7 @@ export const GOLDEN_PLACEMENT = TINY.reference;
 export const GOLDENS = {
   snapFloat: { legal: false, overlaps: 3, disp: 4.4, dispMovable: 3.8 },
   overlapRemove: { positions: { A: [4, 2], B: [6, 2], C: [8, 2], D: [8, 4], E: [0, 4], F: [10, 0] }, legal: true, disp: 6, hpwl: 32, costL1: 38, costL5: 62 },
+  tetris: { positions: { A: [4, 2], B: [6, 2], C: [8, 2], D: [8, 4], E: [0, 4], F: [10, 0] }, legal: true, disp: 6, hpwl: 32, costL1: 38, costL5: 62 },
   abacus: { positions: { A: [4, 2], B: [4, 0], C: [4, 4], D: [8, 4], E: [0, 4], F: [10, 0] }, legal: true, disp: 4, hpwl: 38, costL1: 42, costL5: 58 },
   reference: { legal: true, hpwl: 50, dispFromOverlap: 14 },
 };
@@ -351,6 +352,54 @@ export function overlapRemove(inst, positions) {
 }
 
 /**
+ * Tetris-style packing (Lab 07): NEAREST-ROW ASSIGNMENT FIRST, frozen after — no cross-row
+ * moves. Then per row a left-to-right slot fill in ORIGINAL-x order (ties by id = placement
+ * order, NOT snapped-x order like overlapRemove). Slot start = max(cursor, snap(original x));
+ * push past blocked intervals (fixed macros on the row + already placed cells); overflow
+ * clamps to W-w and the packing STAYS illegal. On the tiny_legal overlap starter:
+ * A(4,2), B(6,2), C(8,2) — disp 6, HPWL 32.
+ */
+export function tetrisPack(inst, positions) {
+  const fixed = inst.fixed || {};
+  const { W, rows } = inst.chip;
+  const out = clonePositions(positions);
+  for (const [fid, fp] of Object.entries(fixed)) out[fid] = { x: fp.x, y: fp.y };
+  const byRow = rows.map(() => []);
+  for (const [id, p] of Object.entries(positions)) {
+    if (fixed[id]) continue;
+    byRow[rows.indexOf(nearestRow(p.y, rows))].push(id);
+  }
+  for (let ri = 0; ri < rows.length; ri++) {
+    const rowY = rows[ri];
+    const ids = byRow[ri];
+    if (!ids.length) continue;
+    let blocked = [];
+    for (const [fid, fp] of Object.entries(fixed)) {
+      if (Math.abs(fp.y - rowY) <= EPS) blocked.push([fp.x, fp.x + cellWidth(inst, fid)]);
+    }
+    blocked.sort((a, b) => a[0] - b[0]);
+    let cursor = 0;
+    const sorted = [...ids].sort((a, b) => positions[a].x - positions[b].x || (a < b ? -1 : a > b ? 1 : 0));
+    for (const id of sorted) {
+      const w = cellWidth(inst, id);
+      let x = Math.max(cursor, snapX(positions[id].x, w, inst));
+      let moved = true;
+      while (moved) {
+        moved = false;
+        for (const [b0, b1] of blocked) {
+          if (intervalsOverlap(x, x + w, b0, b1)) { x = b1; moved = true; }
+        }
+      }
+      if (x + w > W) x = Math.max(0, W - w); // overflow clamp: stays illegal
+      out[id] = { x, y: rowY };
+      cursor = x + w;
+      blocked = [...blocked, [x, x + w]].sort((a, b) => a[0] - b[0]);
+    }
+  }
+  return out;
+}
+
+/**
  * CANONICAL Abacus (bug fix a — = common/solvers.py abacus_lite): process non-fixed cells by
  * increasing ORIGINAL x, ties by id; for each row (in rows order) the candidate is the FIRST
  * feasible start among [snap(x), 0] (0 only as fallback); keep the min L1 cost vs the original
@@ -454,6 +503,7 @@ export function legalityReportToy(positions, opts) { return legalityReport(TINY,
 export function ruleChecksToy(positions, opts) { return ruleChecks(TINY, positions, opts); }
 export function greedySnapToy(positions) { return greedySnap(TINY, positions); }
 export function overlapRemoveToy(positions) { return overlapRemove(TINY, positions); }
+export function tetrisPackToy(positions) { return tetrisPack(TINY, positions); }
 export function abacusLiteToy(positions) { return abacusLite(TINY, positions); }
 export function totalHpwlToy(positions) { return totalHpwl(TINY, positions); }
 export function totalDisplacementToy(from, to, movableOnly = false) { return totalDisplacement(TINY, from, to, movableOnly); }
