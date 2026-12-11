@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10 browser lab — global vs detailed legalization pipelines</title>
+<script>(function(){var K="site-theme",r=document.documentElement;function s(){return window.matchMedia&&matchMedia("prefers-color-scheme: dark").matches}var t=null;try{t=localStorage.getItem(K)}catch(e){}r.dataset.theme=(t==="dark"||t==="light")?t:(s()?"dark":"light");window.addEventListener("storage",function(e){if(e.key!==K)return;var v=e.newValue;r.dataset.theme=(v==="dark"||v==="light")?v:(s()?"dark":"light")});})();</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+  body { font-size: 16px; }
+  .lab-wrap { max-width: 1060px; margin: 0 auto; padding: 14px 16px 30px; }
+  h1 { font-family: var(--display); font-size: 1.4rem; margin: 0.2rem 0 0.2rem; }
+  .lede { color: var(--muted); margin: 0 0 0.8rem; }
+  .cols { display: grid; grid-template-columns: minmax(320px, 1.4fr) minmax(280px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  canvas#board { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); touch-action: none; outline: none; }
+  canvas#board:focus { border-color: var(--accent); }
+  .bar { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.6rem 0; }
+  .btn { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.9rem; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.global { border-color: var(--accent); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; margin-bottom: 0.8rem; }
+  .panel h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+  .metrics { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; font-family: var(--mono); font-size: 0.88rem; }
+  .metrics .k { color: var(--muted); }
+  #verdict { font-weight: 700; }
+  #verdict.legal { color: var(--ok); }
+  #verdict.illegal { color: var(--err); }
+  table.results { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 0.88rem; }
+  table.results th, table.results td { border: 1px solid var(--line); padding: 0.3rem 0.5rem; text-align: left; }
+  table.results th { background: var(--surface2); font-family: var(--font); }
+  table.results tr[data-run="global"] td[data-m="pipeline"] { color: var(--accent); font-weight: 700; }
+  table.results tr[data-run="detailed"] td[data-m="pipeline"] { color: var(--muted); font-weight: 700; }
+  td.ok { color: var(--ok); font-weight: 700; }
+  td.bad { color: var(--err); font-weight: 700; }
+  ul.log { margin: 0.5rem 0 0; padding-left: 1.1rem; font-family: var(--mono); font-size: 0.8rem; max-height: 170px; overflow-y: auto; }
+  ul.log li { margin: 0.1rem 0; }
+  ul.log li[data-run="global"] { color: var(--accent); }
+  ul.log li[data-run="detailed"] { color: var(--muted); }
+  ol.challenges { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  ol.challenges li { padding-left: 0.2rem; }
+  ol.challenges .st { font-family: var(--mono); font-weight: 700; }
+  ol.challenges .pass .st { color: var(--ok); }
+  ol.challenges .fail .st { color: var(--muted); }
+  .score { font-family: var(--mono); font-weight: 700; margin-left: 0.6rem; }
+  .hint { color: var(--muted); font-size: 0.88rem; }
+  .quiz label { display: block; margin: 0.2rem 0; }
+  :root { --lab-chip: #efe8db; --lab-row: rgba(15,107,92,0.08); --lab-grid: #d5cdc0; --lab-net: #9f1239; }
+  :root[data-theme="dark"] { --lab-chip: #201d18; --lab-row: rgba(78,195,174,0.10); --lab-grid: #37332b; --lab-net: #ef8f8f; }
+</style>
+</head>
+<body>
+<div class="lab-wrap">
+  <h1>Lab 10 · browser lab — global vs detailed pipelines, side by side</h1>
+  <p class="lede">One chip, two pipelines. <b>Apply Global</b> runs the fast pipeline (snap every cell, then one left-to-right pass per row). <b>Apply Detailed</b> runs Abacus (every row tried per cell, min L1, smaller-x tie). Each run records <b>legality · displacement · HPWL · runtime</b> in the results table; the board and the live metrics show the last run. Toy goldens: global disp 6 / HPWL 32, detailed disp 4 / HPWL 38 — both LEGAL.</p>
+  <div class="cols">
+    <div>
+      <canvas id="board" width="720" height="360" aria-label="Chip floor: cells" tabindex="0"></canvas>
+      <div class="bar">
+        <label class="hint"><input type="checkbox" id="nets" checked> net boxes</label>
+        <button class="btn primary global" id="apply-global" type="button">Apply Global (snap + row pack)</button>
+        <button class="btn primary" id="apply-detailed" type="button">Apply Detailed (Abacus)</button>
+        <button class="btn" id="reset" type="button">Start / Reset</button>
+      </div>
+      <div class="panel">
+        <h2>Board now (from the overlap starter)</h2>
+        <div class="metrics">
+          <span class="k">displacement (L1)</span><span id="disp">—</span>
+          <span class="k">HPWL</span><span id="hpwl">—</span>
+          <span class="k">overlap pairs</span><span id="ov">—</span>
+          <span class="k">verdict</span><span id="verdict">—</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Run log</h2>
+        <ul class="log" id="runlog"><li class="hint">nothing run yet — pick a pipeline</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Side-by-side results</h2>
+        <table class="results" id="results">
+          <thead><tr><th>pipeline</th><th>legal?</th><th>disp</th><th>HPWL</th><th>runtime</th></tr></thead>
+          <tbody>
+            <tr data-run="global"><td data-m="pipeline">global</td><td data-m="legal">—</td><td data-m="disp">—</td><td data-m="hpwl">—</td><td data-m="time">—</td></tr>
+            <tr data-run="detailed"><td data-m="pipeline">detailed</td><td data-m="legal">—</td><td data-m="disp">—</td><td data-m="hpwl">—</td><td data-m="time">—</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">runtime = average of 200 measured runs (µs) on this machine; it is evidence, not a golden.</p>
+      </div>
+      <div class="panel">
+        <h2>Challenges</h2>
+        <ol class="challenges" id="challenges"></ol>
+        <div class="bar">
+          <button class="btn primary" id="check" type="button">Check</button>
+          <span class="score" id="score" data-passed="0">0 / 5 passed</span>
+        </div>
+        <p class="hint">Nothing passes on load or after Start/Reset — the quizzes need your answer, the pipeline challenges need your own Apply clicks.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

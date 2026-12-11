@@ -56,8 +56,12 @@ python3 tests/test_batch2.py          # batch-2 e2e (labs 04-06): same + snap st
 python3 tests/test_batch3.py          # batch-3 e2e (labs 07-09): same + Tetris assign-then-pack golden disp 6 /
                                       # HPWL 32, macro_jam failed-search (M clamped to 9, illegal) + FIXED toggle,
                                       # λ slider 0-10 (quick 1/5) winner flip tetris->tie@3->abacus, before/after metrics
+python3 tests/test_batch4.py          # batch-4 e2e (labs 10-12): same + full Prev/Next chain Home <-> Lab 01 <-> ...
+                                      # <-> Lab 12, Lab 10 side-by-side Apply Global/Detailed runner (6/32 vs 4/38),
+                                      # Lab 11 benchmark table (4 instances x global/detailed/reference, legality/
+                                      # disp/HPWL/runtime; macro_jam global ILLEGAL), Lab 12 wrap = no lab widget
 SK=~/.vibe/skills/lesson-animator
-python3 $SK/scripts/check_lesson.py docs/labs/lab-0{1,2,3,4,5,6,7,8,9}/lessons/part-*/index.html --sheets build/check --no-perf   # 0 errors, 0 warnings
+python3 $SK/scripts/check_lesson.py docs/labs/lab-{01,02,03,04,05,06,07,08,09,10,11,12}/lessons/part-*/index.html --sheets build/check --no-perf   # 0 errors, 0 warnings
 ```
 
 ## Conventions for lab pages (built in later steps)

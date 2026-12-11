@@ -6,7 +6,7 @@
 Checks, across docs/index.html, the three new lab pages, their lesson players/parts and the three
 browser-lab widgets:
   - 0 console errors / 0 page errors everywhere
-  - landing: labs 01-09 Active, 10+ Coming soon (batch 3 flipped 07-09)
+  - landing: all 12 labs Active (batch 4 flipped 10-12; test_batch4.py owns the full-chain check)
   - Prev/Next nav: Lab 03 -> Lab 04 -> Lab 05 -> Lab 06 -> Lab 07 links; Prev chain back to Lab 03
   - each lab page: lesson player iframe auto-loads Part 1; lab iframe present
   - engine v5.5: SA thermometer + side panel hidden in the "Your try" sandbox, floor + counter stay
@@ -95,8 +95,8 @@ def main():
             page.wait_for_selector(".lab-card")
             ctx.check("landing: 12 lab cards", page.locator(".lab-card").count() == 12)
             badges = [page.locator(".lab-card .badge").nth(i).inner_text() for i in range(12)]
-            ctx.check("landing: labs 01-09 Active, 10-12 Coming soon",
-                      badges == ["Active"] * 9 + ["Coming soon"] * 3, str(badges))
+            ctx.check("landing: all 12 labs Active (batch 4 flipped 10-12)",
+                      badges == ["Active"] * 12, str(badges))
 
             # ---------- nav Prev/Next across labs 03-07 ----------
             print("== Prev/Next navigation (03 -> 07)")

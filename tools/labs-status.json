@@ -9,9 +9,9 @@
     "07": "active",
     "08": "active",
     "09": "active",
-    "10": "coming-soon",
-    "11": "coming-soon",
-    "12": "coming-soon"
+    "10": "active",
+    "11": "active",
+    "12": "active"
   },
   "note": "flip a lab to \"active\" when its pages exist under docs/labs/lab-NN/; the landing page and nav read this file"
 }

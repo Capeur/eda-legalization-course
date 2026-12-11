@@ -1,0 +1,620 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "pageTitle": {
+  "en": "Lab 11 · Part 2 — The decisive benchmark row: macro_jam"
+ },
+ "title": {
+  "en": "macro_jam separates the pipelines"
+ },
+ "lede": {
+  "en": "Global's row search fails (M clamped to x=9, still overlapping D — ILLEGAL, HPWL 16); detailed moves M to (6,2): LEGAL, disp 2, HPWL 14; reference M(5,4): disp 1. Runtime: detailed costs cells × rows candidates."
+ },
+ "anchors": {
+  "separates1": {
+   "slide": 1,
+   "en": "separates"
+  },
+  "clamp2": {
+   "slide": 2,
+   "en": "clamp"
+  },
+  "detailed3": {
+   "slide": 3,
+   "en": "Detailed"
+  },
+  "ref3": {
+   "slide": 3,
+   "en": "reference"
+  },
+  "why4": {
+   "slide": 4,
+   "en": "why"
+  },
+  "rows5": {
+   "slide": 5,
+   "en": "rows"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@why4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "M",
+    "A",
+    "B",
+    "D"
+   ],
+   "nets": [
+    [
+     "M",
+     "A"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "M",
+     "D"
+    ]
+   ],
+   "start": {
+    "M": {
+     "x": 6,
+     "y": 4
+    },
+    "A": {
+     "x": 0,
+     "y": 0
+    },
+    "B": {
+     "x": 2,
+     "y": 0
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 6,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   },
+   "jammed": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 9,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   },
+   "detailed": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 6,
+      "y": 2
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   },
+   "reference": {
+    "moves": 0,
+    "start": {
+     "M": {
+      "x": 5,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "M": [
+    3,
+    2
+   ],
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 14
+   },
+   {
+    "positions": {
+     "M": {
+      "x": 9,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    },
+    "hpwl": 16
+   },
+   {
+    "positions": {
+     "M": {
+      "x": 6,
+      "y": 2
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    },
+    "hpwl": 14
+   },
+   {
+    "positions": {
+     "M": {
+      "x": 5,
+      "y": 4
+     },
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     }
+    },
+    "hpwl": 14
+   }
+  ]
+ },
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "@clamp2"
+  },
+  {
+   "show": "highlight",
+   "from": "@clamp2",
+   "to": "end",
+   "ids": [
+    "M"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "macro_jam: the row that **separates** the pipelines"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "GLOBAL **fails**: M clamped to x=9, still overlapping D — ILLEGAL"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "DETAILED: M(6,2) LEGAL · disp ##2## · HPWL ##14## · reference M(5,4) disp ##1##"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@why4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Runtime column: which pipeline does more **work per cell**?"
+   }
+  },
+  {
+   "from": "@why4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 80,
+   "type": "headline",
+   "text": {
+    "en": "**Detailed** — cells × rows work. Lab 12 wraps"
+   },
+   "size": 3.6
+  }
+ ],
+ "questions": [
+  {
+   "at": "@why4+0.3",
+   "text": {
+    "en": "The harness records runtime per run. On the toy both pipelines finish instantly — but which does more work per cell, and why?",
+    "fr": "Le banc enregistre le temps d'exécution par run. Sur le jouet les deux sont instantanés — mais lequel fait plus de travail par cellule, et pourquoi ?"
+   },
+   "hint": {
+    "en": "Count candidate placements: global packs each row once; detailed tries every row for every cell.",
+    "fr": "Comptez les placements candidats : le global emballe chaque rangée une fois ; le détaillé essaye chaque rangée pour chaque cellule."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "detailed — every cell is tried on every row (cells × rows candidates)",
+      "fr": "détaillé — chaque cellule est essayée sur chaque rangée (cellules × rangées candidats)"
+     },
+     "reply": {
+      "en": "**Right** — detailed costs cells × rows candidates, which is why it buys disp 4 vs 6 on the toy at higher runtime.",
+      "fr": "**Exact** — le détaillé coûte cellules × rangées candidats, c'est pourquoi il obtient disp 4 contre 6 sur le jouet au prix d'un temps plus long."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "global — it snaps every cell twice",
+      "fr": "global — il snappe chaque cellule deux fois"
+     },
+     "reply": {
+      "en": "No — global is the cheap one: one snap plus one pass per row.",
+      "fr": "Non — le global est le moins cher : un snap plus un passage par rangée."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "both do the same amount of work",
+      "fr": "les deux font le même travail"
+     },
+     "reply": {
+      "en": "No — detailed tries every row per cell; global packs each row once.",
+      "fr": "Non — le détaillé essaye chaque rangée par cellule ; le global emballe chaque rangée une fois."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "runtime is not recorded by the harness",
+      "fr": "le temps n'est pas enregistré par le banc"
+     },
+     "reply": {
+      "en": "No — the harness records legality, displacement, HPWL AND runtime.",
+      "fr": "Non — le banc enregistre légalité, déplacement, HPWL ET temps d'exécution."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "macro_jam"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Global fails"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Detailed succeeds"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Runtime"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@clamp2",
+   "run": "jammed",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@detailed3",
+   "run": "detailed"
+  },
+  {
+   "at": "@ref3",
+   "run": "reference"
+  },
+  {
+   "at": "@why4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ]
+}

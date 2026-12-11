@@ -283,7 +283,7 @@ LAB_PAGE_TMPL = """<!doctype html>
       <iframe class="lesson-frame" src="lessons/index.html" title="Animated lesson — Lab {lab_id}"></iframe>
     </section>
 {lab_section}
-    <p class="handoff"><span class="lbl">Handoff</span>{handoff} <a href="{next_href}">Open Lab {next_id} →</a></p>
+    <p class="handoff"><span class="lbl">Handoff</span>{handoff} {handoff_link}</p>
   </main>
   <footer class="site"><div class="wrap">{footer}</div></footer>
 </body>
@@ -311,6 +311,10 @@ def render_lab_pages(out: Path, labs):
                 '      <iframe class="lab-frame" src="lab/index.html" title="Browser lab"></iframe>\n'
                 '    </section>\n'
             )
+        if next_lab:
+            handoff_link = f'<a href="../lab-{next_lab["id"]}/">Open Lab {next_lab["id"]} →</a>'
+        else:
+            handoff_link = '<a href="../../index.html">Back to Course Home →</a>'
         html = LAB_PAGE_TMPL.format(
             title=esc(lab["title"]), course=esc(I18N_EN["courseTitle"]), bootstrap=THEME_BOOTSTRAP,
             lab_css=LAB_PAGE_CSS, lab_id=lab["id"], module=esc(lab["module"]), tool=esc(lab["tool"]),
@@ -318,8 +322,7 @@ def render_lab_pages(out: Path, labs):
             parts_note=f' — {desc["lesson_parts"]} part(s)' if desc.get("lesson_parts") else "",
             lab_section=lab_section,
             handoff=esc(desc.get("handoff", "")),
-            next_href=(f"../lab-{next_lab['id']}/" if next_lab else "../../index.html"),
-            next_id=(next_lab["id"] if next_lab else "—"),
+            handoff_link=handoff_link,
             footer=esc(I18N_EN["footerNote"]),
         )
         (lab_dir / "index.html").write_text(html, encoding="utf-8")

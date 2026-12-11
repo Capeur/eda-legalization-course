@@ -1,0 +1,748 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "pageTitle": {
+  "en": "Lab 10 · Part 1 — Two pipelines: global snap/pack vs detailed Abacus"
+ },
+ "title": {
+  "en": "Two legalization pipelines on one chip"
+ },
+ "lede": {
+  "en": "Global (fast snap + one row pass) vs detailed (Abacus tries every row per cell). On the toy: global disp 6 / HPWL 32, detailed disp 4 / HPWL 38 — both LEGAL."
+ },
+ "anchors": {
+  "pipe1": {
+   "slide": 1,
+   "en": "pipelines"
+  },
+  "global2": {
+   "slide": 2,
+   "en": "global"
+  },
+  "pass2": {
+   "slide": 2,
+   "en": "pass"
+  },
+  "detailed3": {
+   "slide": 3,
+   "en": "detailed"
+  },
+  "cluster3": {
+   "slide": 3,
+   "en": "cluster"
+  },
+  "budget4": {
+   "slide": 4,
+   "en": "budget"
+  },
+  "wins5": {
+   "slide": 5,
+   "en": "wins"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@budget4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "global": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "detailed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "reference": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 50
+   }
+  ]
+ },
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "@global2"
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "From one instance to two **pipelines**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "GLOBAL: snap + one **pass** per row — fast"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 46,
+   "y": 70,
+   "type": "tags",
+   "items": [
+    {
+     "at": "@pass2",
+     "text": {
+      "en": "toy: LEGAL · disp ##6## · HPWL ##32##"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "DETAILED: Abacus tries **every row** per cell"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 37,
+   "y": 40,
+   "type": "compare",
+   "rows": [
+    {
+     "tone": "good",
+     "label": {
+      "en": "global · snap+pack"
+     },
+     "value": {
+      "en": "disp ##6## · HPWL ##32##"
+     },
+     "note": {
+      "en": "one pass per row — fast"
+     }
+    },
+    {
+     "tone": "good",
+     "label": {
+      "en": "detailed · Abacus"
+     },
+     "value": {
+      "en": "disp ##4## · HPWL ##38##"
+     },
+     "note": {
+      "en": "every cell × every row — less displacement"
+     }
+    }
+   ]
+  },
+  {
+   "from": "slide:4",
+   "to": "@budget4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Global ##6##/##32## vs detailed ##4##/##38## — which wins **displacement**?"
+   }
+  },
+  {
+   "from": "@budget4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 80,
+   "type": "headline",
+   "text": {
+    "en": "**Detailed**: disp 4 < 6 — HPWL 38 vs 32. Part 2: runtime"
+   },
+   "size": 3.6
+  }
+ ],
+ "questions": [
+  {
+   "at": "@budget4+0.3",
+   "text": {
+    "en": "Global: disp 6, HPWL 32, one pass per row. Detailed: disp 4, HPWL 38, every row tried per cell. A flow with a tight displacement budget should pick…",
+    "fr": "Global : déplacement 6, HPWL 32, un seul passage par rangée. Détaillé : déplacement 4, HPWL 38, chaque rangée essayée par cellule. Un flux avec un budget de déplacement serré doit choisir…"
+   },
+   "hint": {
+    "en": "Compare the two displacement numbers: 6 vs 4.",
+    "fr": "Comparez les deux déplacements : 6 contre 4."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "the detailed pipeline — disp 4 beats 6",
+      "fr": "le pipeline détaillé — déplacement 4 bat 6"
+     },
+     "reply": {
+      "en": "**Right** — detailed minimizes displacement (4 < 6); global is only faster.",
+      "fr": "**Exact** — le détaillé minimise le déplacement (4 < 6) ; le global est seulement plus rapide."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "the global pipeline — it is faster",
+      "fr": "le pipeline global — il est plus rapide"
+     },
+     "reply": {
+      "en": "No — speed is not the budget here; on displacement global loses 6 to 4.",
+      "fr": "Non — la vitesse n'est pas le budget ici ; en déplacement le global perd 6 contre 4."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "either — both always give the same numbers",
+      "fr": "n'importe lequel — ils donnent les mêmes nombres"
+     },
+     "reply": {
+      "en": "No — they differ on the toy: disp 6/HPWL 32 vs disp 4/HPWL 38.",
+      "fr": "Non — sur le jouet ils diffèrent : disp 6/HPWL 32 contre disp 4/HPWL 38."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "neither — legalization is only a snap",
+      "fr": "aucun — la légalisation n'est qu'un snap"
+     },
+     "reply": {
+      "en": "No — overlap removal is the second step; both pipelines do it.",
+      "fr": "Non — la suppression des chevauchements est la deuxième étape ; les deux pipelines la font."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Two pipelines"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Global"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Detailed"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Winner"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@global2",
+   "run": "global",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@detailed3",
+   "run": "detailed"
+  },
+  {
+   "at": "@budget4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ]
+}

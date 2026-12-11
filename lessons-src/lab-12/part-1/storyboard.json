@@ -1,0 +1,716 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "pageTitle": {
+  "en": "Lab 12 · Part 1 — The legalization path complete"
+ },
+ "title": {
+  "en": "Twelve labs, one path"
+ },
+ "lede": {
+  "en": "The wrap: grid → five rules → snap (not legal) → row pack → Abacus/Tetris → fixed macros → λ metrics → pipelines → benchmark. Then learn_routing."
+ },
+ "anchors": {
+  "path1": {
+   "slide": 1,
+   "en": "path"
+  },
+  "snap2": {
+   "slide": 2,
+   "en": "snap"
+  },
+  "abacus3": {
+   "slide": 3,
+   "en": "Abacus"
+  },
+  "benchmark4": {
+   "slide": 4,
+   "en": "benchmark"
+  },
+  "next5": {
+   "slide": 5,
+   "en": "next"
+  },
+  "complete6": {
+   "slide": 6,
+   "en": "complete"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@next5",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "global": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "detailed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "reference": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 50
+   }
+  ]
+ },
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "@snap2"
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "The legalization path, **complete**"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "grid (02) · five rules (03) · snap ≠ legal (04) · push-right (05)"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Abacus disp ##4## (06) · Tetris rows frozen (07) · macros (08)"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "slide:5",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "λ trade-off (09) · pipelines (10) · **benchmark** (11)"
+   }
+  },
+  {
+   "from": "slide:5",
+   "to": "@next5+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "This course is done — **which course comes next?**"
+   }
+  },
+  {
+   "from": "@next5+0.3",
+   "to": "slide:6",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  },
+  {
+   "from": "slide:6",
+   "to": "end",
+   "x": 3,
+   "y": 80,
+   "type": "headline",
+   "text": {
+    "en": "**learn_routing** — congestion-aware routing next"
+   },
+   "size": 3.6
+  }
+ ],
+ "questions": [
+  {
+   "at": "@next5+0.3",
+   "text": {
+    "en": "This course ends with legal placements on the grid. Which course comes next, and what will it do with them?",
+    "fr": "Ce cours se termine avec des placements légaux sur la grille. Quel cours vient ensuite, et que fera-t-il d'eux ?"
+   },
+   "hint": {
+    "en": "Think about the EDA flow after placement.",
+    "fr": "Réfléchissez au flot EDA après le placement."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "learn_routing — congestion-aware routing on the legal placement",
+      "fr": "learn_routing — routage tenant compte de la congestion sur le placement légal"
+     },
+     "reply": {
+      "en": "**Right** — routing works on legal placements; its prerequisite learn_placement is already behind you.",
+      "fr": "**Exact** — le routage travaille sur des placements légaux ; son prérequis learn_placement est déjà derrière vous."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "learn_partitioning — cutting the netlist in two",
+      "fr": "learn_partitioning — couper le netlist en deux"
+     },
+     "reply": {
+      "en": "No — partitioning comes much earlier in the EDA flow.",
+      "fr": "Non — le partitionnement intervient bien plus tôt dans le flot EDA."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "learn_floorplanning — packing blocks with a B*-tree",
+      "fr": "learn_floorplanning — packager des blocs avec un B*-tree"
+     },
+     "reply": {
+      "en": "No — floorplanning precedes placement; routing follows it.",
+      "fr": "Non — le floorplanning précède le placement ; le routage le suit."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "no next course — the flow ends at legalization",
+      "fr": "aucun cours suivant — le flot s'arrête à la légalisation"
+     },
+     "reply": {
+      "en": "No — routing is the next course after placement and legalization.",
+      "fr": "Non — le routage est le cours suivant après le placement et la légalisation."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Wrap"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "The arc I"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "The arc II"
+   }
+  },
+  {
+   "at": "slide:4",
+   "title": {
+    "en": "The arc III"
+   }
+  },
+  {
+   "at": "slide:6",
+   "title": {
+    "en": "Next course"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@snap2",
+   "run": "global",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@abacus3",
+   "run": "detailed"
+  },
+  {
+   "at": "@benchmark4",
+   "run": "reference"
+  },
+  {
+   "at": "@next5+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:6",
+   "camera": "full",
+   "dim": 1
+  }
+ ]
+}

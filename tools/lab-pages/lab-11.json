@@ -1,0 +1,7 @@
+{
+  "id": "11",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — interactive benchmark results table: legality / displacement / HPWL / runtime vs reference across the course instances (tiny_legal, half_site, macro_block, macro_jam)",
+  "bridge": "Lab 10 ran two pipelines on one chip — Lab 11 runs them on the shared benchmark suite and records the numbers: legality, displacement, HPWL and runtime against the hand reference, across all four course instances.",
+  "handoff": "With the evidence in hand, Lab 12 wraps the 12-lab path and points to the next course."
+}

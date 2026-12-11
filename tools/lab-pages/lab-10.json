@@ -1,0 +1,7 @@
+{
+  "id": "10",
+  "lesson_parts": 2,
+  "lab_widget": "Browser lab — side-by-side Apply Global vs Apply Detailed pipeline runner with per-run metrics (legality, disp, HPWL, runtime)",
+  "bridge": "Lab 09 compared two packings on one instance — Lab 10 compares the two pipelines a real flow would choose between: global (fast snap + one row pass, Tetris-style) vs detailed (multi-row Abacus). On the toy: global disp 6 / HPWL 32, detailed disp 4 / HPWL 38, both LEGAL; quality vs runtime decides.",
+  "handoff": "Toy runs are still toy runs — Lab 11 puts both legalizers on the shared offline benchmark suite with a reference."
+}

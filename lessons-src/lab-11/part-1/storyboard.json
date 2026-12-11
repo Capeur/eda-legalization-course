@@ -1,0 +1,733 @@
+{
+ "scene": "placement",
+ "eyebrow": {
+  "en": "learn_legalization · animated lesson"
+ },
+ "pageTitle": {
+  "en": "Lab 11 · Part 1 — The offline benchmark harness"
+ },
+ "title": {
+  "en": "A benchmark harness instead of anecdotes"
+ },
+ "lede": {
+  "en": "Both pipelines run on every shared course instance; the harness records legality, displacement, HPWL and runtime per run, against the hand reference. Toy row: global 6/32, detailed 4/38, reference 14/50 — all LEGAL."
+ },
+ "anchors": {
+  "evidence1": {
+   "slide": 1,
+   "en": "evidence"
+  },
+  "instances2": {
+   "slide": 2,
+   "en": "instances"
+  },
+  "records3": {
+   "slide": 3,
+   "en": "records"
+  },
+  "ref3": {
+   "slide": 3,
+   "en": "reference"
+  },
+  "fails4": {
+   "slide": 4,
+   "en": "fails"
+  },
+  "two5": {
+   "slide": 5,
+   "en": "two"
+  }
+ },
+ "cameras": {
+  "floor": [
+   208,
+   340,
+   760
+  ]
+ },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.6
+ },
+ "pauses": [
+  {
+   "after": "@fails4",
+   "sec": 2.2
+  }
+ ],
+ "initial": {
+  "run": "seed",
+  "move": 0,
+  "side": 0,
+  "camera": "full",
+  "dim": 1
+ },
+ "placement": {
+  "run": "seed",
+  "base": {
+   "cells": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "nets": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "start": {
+    "A": {
+     "x": 4,
+     "y": 2
+    },
+    "B": {
+     "x": 4,
+     "y": 2
+    },
+    "C": {
+     "x": 4,
+     "y": 2
+    },
+    "D": {
+     "x": 8,
+     "y": 4
+    },
+    "E": {
+     "x": 0,
+     "y": 4
+    },
+    "F": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "walls": {
+    "min": 0,
+    "max": 12
+   }
+  },
+  "runs": {
+   "seed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 2
+     },
+     "C": {
+      "x": 4,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "global": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "detailed": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   },
+   "reference": {
+    "moves": 0,
+    "start": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    }
+   }
+  },
+  "pads": [
+   "D"
+  ],
+  "sizes": {
+   "A": [
+    2,
+    2
+   ],
+   "B": [
+    2,
+    2
+   ],
+   "C": [
+    2,
+    2
+   ],
+   "D": [
+    2,
+    2
+   ],
+   "E": [
+    1,
+    2
+   ],
+   "F": [
+    1,
+    2
+   ]
+  },
+  "heat": {
+   "chip": {
+    "W": 12,
+    "H": 6
+   },
+   "nx": 12,
+   "ny": 6,
+   "cellW": 1,
+   "cellH": 1,
+   "capacity": 1000,
+   "palette": [
+    {
+     "u": 0,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "u": 1,
+     "rgb": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "maxC": 1,
+   "tiles": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floorBox": [
+   36,
+   168,
+   344,
+   172
+  ],
+  "claims": [
+   {
+    "positions": "start",
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 6,
+      "y": 2
+     },
+     "C": {
+      "x": 8,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 32
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 4,
+      "y": 2
+     },
+     "B": {
+      "x": 4,
+      "y": 0
+     },
+     "C": {
+      "x": 4,
+      "y": 4
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 38
+   },
+   {
+    "positions": {
+     "A": {
+      "x": 0,
+      "y": 0
+     },
+     "B": {
+      "x": 2,
+      "y": 0
+     },
+     "C": {
+      "x": 0,
+      "y": 2
+     },
+     "D": {
+      "x": 8,
+      "y": 4
+     },
+     "E": {
+      "x": 0,
+      "y": 4
+     },
+     "F": {
+      "x": 10,
+      "y": 0
+     }
+    },
+    "hpwl": 50
+   }
+  ]
+ },
+ "show": [
+  {
+   "show": "counter",
+   "from": "start+0.6",
+   "to": "end",
+   "metric": "hpwl",
+   "label": {
+    "en": "wirelength"
+   }
+  },
+  {
+   "show": "piles",
+   "from": "start",
+   "to": "slide:2"
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start",
+   "to": "slide:2",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Anecdotes are not **evidence** — run a benchmark"
+   }
+  },
+  {
+   "from": "slide:2",
+   "to": "slide:3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "Four course **instances**, one harness: legality · disp · HPWL · **runtime**"
+   }
+  },
+  {
+   "from": "slide:3",
+   "to": "slide:4",
+   "x": 37,
+   "y": 36,
+   "type": "compare",
+   "rows": [
+    {
+     "tone": "good",
+     "label": {
+      "en": "global"
+     },
+     "value": {
+      "en": "disp ##6## · HPWL ##32##"
+     },
+     "note": {
+      "en": "LEGAL · one pass per row"
+     }
+    },
+    {
+     "tone": "good",
+     "label": {
+      "en": "detailed"
+     },
+     "value": {
+      "en": "disp ##4## · HPWL ##38##"
+     },
+     "note": {
+      "en": "LEGAL · every cell × row"
+     }
+    }
+   ]
+  },
+  {
+   "from": "@ref3",
+   "to": "slide:4",
+   "x": 3,
+   "y": 15,
+   "type": "tag",
+   "text": {
+    "en": "reference row: LEGAL · disp ##14## · HPWL ##50##"
+   }
+  },
+  {
+   "from": "slide:4",
+   "to": "@fails4+0.3",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "text": {
+    "en": "macro_jam: the global row search **fails** — what does detailed record?"
+   }
+  },
+  {
+   "from": "@fails4+0.3",
+   "to": "slide:5",
+   "x": 2,
+   "y": 10,
+   "type": "question",
+   "q": 0,
+   "width": 44
+  },
+  {
+   "from": "slide:5",
+   "to": "end",
+   "x": 3,
+   "y": 80,
+   "type": "headline",
+   "text": {
+    "en": "macro_jam detailed: **LEGAL**, disp 2, HPWL 14 — Lab 12 next"
+   },
+   "size": 3.6
+  }
+ ],
+ "questions": [
+  {
+   "at": "@fails4+0.3",
+   "text": {
+    "en": "On the macro-jam instance the global pipeline's row search fails and stays ILLEGAL. What does the benchmark record for the detailed (Abacus) pipeline there?",
+    "fr": "Sur l'instance macro-jam, la recherche de rangée du pipeline global échoue et reste ILLEGAL. Que le banc d'essai enregistre-t-il pour le pipeline détaillé (Abacus) ?"
+   },
+   "hint": {
+    "en": "Abacus may change rows: M fits on row y=2.",
+    "fr": "Abacus peut changer de rangée : M tient sur la rangée y=2."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "LEGAL, displacement 2, HPWL 14",
+      "fr": "LEGAL, déplacement 2, HPWL 14"
+     },
+     "reply": {
+      "en": "**Right** — Abacus moves M to (6, 2): legal, disp 2, HPWL 14; the reference edge-touch M(5,4) has disp 1.",
+      "fr": "**Exact** — Abacus déplace M en (6, 2) : légal, disp 2, HPWL 14 ; la référence M(5,4) en contact d'arête a disp 1."
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "ILLEGAL too — no pipeline can fix a jam",
+      "fr": "ILLEGAL aussi — aucun pipeline ne peut réparer un blocage"
+     },
+     "reply": {
+      "en": "No — a failed row search is not infeasibility; Abacus changes rows and finds M(6,2).",
+      "fr": "Non — une recherche de rangée échouée n'est pas une infaisabilité ; Abacus change de rangée et trouve M(6,2)."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "LEGAL but displacement 6",
+      "fr": "LEGAL mais déplacement 6"
+     },
+     "reply": {
+      "en": "No — the displacement is 2: M moves (6,4) → (6,2).",
+      "fr": "Non — le déplacement vaut 2 : M va de (6,4) à (6,2)."
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "the harness skips failed instances",
+      "fr": "le banc d'essai saute les instances échouées"
+     },
+     "reply": {
+      "en": "No — the harness records failures too: the global row is ILLEGAL (1 overlap pair).",
+      "fr": "Non — le banc enregistre aussi les échecs : la rangée globale est ILLEGAL (1 paire de chevauchement)."
+     },
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Harness"
+   }
+  },
+  {
+   "at": "slide:2",
+   "title": {
+    "en": "Instances"
+   }
+  },
+  {
+   "at": "slide:3",
+   "title": {
+    "en": "Toy row"
+   }
+  },
+  {
+   "at": "slide:5",
+   "title": {
+    "en": "Jam row"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "at": "slide:2",
+   "run": "global",
+   "camera": "floor",
+   "dim": 0.12
+  },
+  {
+   "at": "@records3",
+   "run": "detailed"
+  },
+  {
+   "at": "@ref3",
+   "run": "reference"
+  },
+  {
+   "at": "@fails4+0.3",
+   "dim": 0.12
+  },
+  {
+   "at": "slide:5",
+   "camera": "full",
+   "dim": 1
+  }
+ ]
+}

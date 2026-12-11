@@ -100,7 +100,7 @@ window.COURSE_DATA = {
    "tool": "detailed-vs-global",
    "concept": "Global (fast snap/pack) vs detailed (multi-row Abacus) pipeline contrast: quality vs runtime, when each wins",
    "href": "labs/lab-10/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "11",
@@ -110,7 +110,7 @@ window.COURSE_DATA = {
    "tool": "offline-benchmark-compare",
    "concept": "Shared benchmark harness: legality, displacement, HPWL, runtime vs a reference (offline, **planned**)",
    "href": "labs/lab-11/",
-   "status": "coming-soon"
+   "status": "active"
   },
   {
    "id": "12",
@@ -120,7 +120,7 @@ window.COURSE_DATA = {
    "tool": "wrap",
    "concept": "Course takeaway (snap vs pack vs macros) + next course (learn_routing / congestion-aware)",
    "href": "labs/lab-12/",
-   "status": "coming-soon"
+   "status": "active"
   }
  ],
  "i18n": {
