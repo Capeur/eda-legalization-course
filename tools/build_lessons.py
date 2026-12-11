@@ -4,8 +4,10 @@
   python3 tools/build_lessons.py [--lab lab-02] [--skip-player]
 
 For every lessons-src/lab-NN/part-K/ (storyboard.json + transcript-en.md):
-  1. draft_timing.py  — silent draft audio (estimated word times) + timing-en.json
-                        (voice_build.py replaces the audio later WITHOUT touching the storyboard)
+  1. if tools/voice_lessons.py already voiced the part (build/lessons/lab-NN/part-K/lesson-en.m4a +
+     timing-en.json with "source": "edge-tts"), those real audio + exact word timings are used;
+     otherwise draft_timing.py makes the silent draft audio (estimated word times) + timing-en.json
+     (tools/voice_lessons.py replaces the audio later WITHOUT touching the storyboard)
   2. build_lesson.py  — docs/labs/lab-NN/lessons/part-K/index.html (+ shared lesson-engine.js
                         copied next to the part folders by build_lesson itself, engine v5.5)
   3. build_player.py  — docs/labs/lab-NN/lessons/index.html (all-parts player; Part 1 auto-loads)
@@ -16,6 +18,7 @@ auto-hidden in the sandbox of lessons with no SA run, pre-reveal checkpoints, th
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -56,12 +59,19 @@ def build_lab(lab_dir: Path, skip_player: bool):
         bpart.mkdir(parents=True, exist_ok=True)
         out_part = out_lessons / part.name
         out_part.mkdir(parents=True, exist_ok=True)
-        print(f"[{lab}/{part.name}] slides 1-{n_slides}")
-        run([sys.executable, SK / "draft_timing.py", "--transcript", tr, "--slides", f"1-{n_slides}",
-             "--lang", "en", "--storyboard", sb, "--out-audio", bpart / "draft-en.m4a",
-             "--out-timing", bpart / "timing-en.json"])
-        run([sys.executable, SK / "build_lesson.py", "--storyboard", sb, "--timing", bpart / "timing-en.json",
-             "--audio", bpart / "draft-en.m4a", "--lang", "en", "--out", out_part,
+        voiced_audio, voiced_timing = bpart / "lesson-en.m4a", bpart / "timing-en.json"
+        if voiced_audio.is_file() and voiced_timing.is_file() \
+                and json.loads(voiced_timing.read_text(encoding="utf-8")).get("source") == "edge-tts":
+            audio, timing = voiced_audio, voiced_timing      # real voice from tools/voice_lessons.py
+            print(f"[{lab}/{part.name}] slides 1-{n_slides} (voiced: edge-tts, exact word timings)")
+        else:
+            print(f"[{lab}/{part.name}] slides 1-{n_slides} (silent draft)")
+            run([sys.executable, SK / "draft_timing.py", "--transcript", tr, "--slides", f"1-{n_slides}",
+                 "--lang", "en", "--storyboard", sb, "--out-audio", bpart / "draft-en.m4a",
+                 "--out-timing", bpart / "timing-en.json"])
+            audio, timing = bpart / "draft-en.m4a", bpart / "timing-en.json"
+        run([sys.executable, SK / "build_lesson.py", "--storyboard", sb, "--timing", timing,
+             "--audio", audio, "--lang", "en", "--out", out_part,
              "--storage-key", f"{lab}-{part.name}-speed"])
     if not skip_player:
         heading = f"{lab} animated lessons"

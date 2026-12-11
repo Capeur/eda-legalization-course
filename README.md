@@ -46,7 +46,11 @@ eda-legalization-course/
 ```bash
 python3 tests/test_core_parity.py     # node vs python: 0 DELTA + goldens (needs node on PATH)
 python3 tools/build_site.py           # rebuild docs/ (site + lab pages + widgets + engine copy)
-python3 tools/build_lessons.py        # rebuild docs/labs/*/lessons (draft timing + player, engine v5.5)
+python3 tools/voice_lessons.py        # voice all EN lesson parts with edge-tts (en-US-AndrewMultilingualNeural,
+                                      # --rate=-4%, exact word timings) into build/lessons/*/lesson-en.m4a +
+                                      # timing-en.json; rerun after a stall, finished sentences are cached
+python3 tools/build_lessons.py        # rebuild docs/labs/*/lessons (voiced audio when present, else silent
+                                      # draft timing + player, engine v5.5)
 python3 tests/smoke_site.py           # landing smoke test (playwright + chromium)
 python3 tests/test_batch1.py          # batch-1 e2e (labs 01-03): nav, auto-load, SA-hidden sandbox,
                                       # checkpoints, theme sync, widgets, anti-gaming
